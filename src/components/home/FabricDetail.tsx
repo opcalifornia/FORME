@@ -87,11 +87,11 @@ export function FabricDetail() {
 
   return (
     <section ref={root} aria-labelledby="fabric-h" className="relative h-[320svh]">
-      <div className="sticky top-0 flex h-svh flex-col overflow-hidden">
+      <div className="sticky top-0 mx-auto flex h-svh max-w-7xl flex-col overflow-hidden lg:flex-row lg:items-center lg:justify-center lg:gap-20 lg:px-10">
         <h2 id="fabric-h" className="eyebrow absolute left-6 top-20 z-20 sm:left-10">The detail</h2>
 
         {/* Macro "lens" */}
-        <div className="relative mx-auto mt-[16svh] aspect-square w-[min(84vw,56svh)] overflow-hidden rounded-full shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_40px_120px_rgba(0,0,0,0.8)]">
+        <div className="relative mx-auto mt-[16svh] aspect-square w-[min(84vw,56svh)] shrink-0 lg:mx-0 lg:mt-0 lg:w-[min(42vw,66svh)] overflow-hidden rounded-full shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_40px_120px_rgba(0,0,0,0.8)]">
           <div data-lens className="absolute inset-0 will-change-transform">
             {steps.map((s, i) => (
               <div key={s.k} data-img className="absolute inset-0">
@@ -110,12 +110,12 @@ export function FabricDetail() {
         </div>
 
         {/* Captions */}
-        <div className="relative mx-auto mt-8 h-40 w-full max-w-md px-6 text-center">
+        <div className="relative mx-auto mt-8 h-40 w-full max-w-md px-6 text-center lg:mx-0 lg:mt-0 lg:h-56 lg:px-0 lg:text-left">
           {steps.map((s) => (
-            <div key={s.k} data-step className="absolute inset-x-6 top-0">
+            <div key={s.k} data-step className="absolute inset-x-6 top-0 lg:inset-x-0">
               <p className="eyebrow">{s.k} / 03</p>
-              <h3 className="display metal mt-3 text-2xl sm:text-3xl">{s.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-ash">{s.body}</p>
+              <h3 className="display metal mt-3 text-2xl sm:text-3xl lg:text-5xl">{s.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-ash lg:mt-5 lg:text-base">{s.body}</p>
             </div>
           ))}
         </div>

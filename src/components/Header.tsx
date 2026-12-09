@@ -48,10 +48,19 @@ export function Header({ mark }: { mark: ReactNode }) {
           scrolled ? "bg-ink/70 backdrop-blur-md" : "bg-transparent"
         }`}
       >
-        <nav aria-label="Primary" className="mx-auto flex h-14 max-w-7xl items-center justify-between px-3 sm:px-6">
+        <nav aria-label="Primary" className="relative mx-auto flex h-14 max-w-7xl items-center justify-between px-3 sm:px-6">
           <Link href="/" className="flex h-10 items-center px-2" aria-label="FORME home">
             {mark}
           </Link>
+          <ul className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-8 lg:flex">
+            {NAV.slice(0, 4).map((n) => (
+              <li key={n.href}>
+                <Link href={n.href} className="text-[0.7rem] uppercase tracking-[0.2em] text-chrome/70 transition-colors hover:text-white">
+                  {n.label === "Shop all" ? "Shop" : n.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
           <div className="flex items-center">
             <button type="button" className={iconBtn} aria-label="Search" onClick={() => setSearch(true)}>
               <SearchIcon />
