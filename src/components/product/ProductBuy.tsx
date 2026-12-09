@@ -1,0 +1,85 @@
+"use client";
+
+import { useState } from "react";
+import { useCart } from "@/lib/cart";
+import { formatPrice, type Product } from "@/lib/products";
+
+export function ProductBuy({ product }: { product: Product }) {
+  const cart = useCart();
+  const single = product.sizes.length === 1;
+  const [size, setSize] = useState<string | null>(single ? product.sizes[0] : null);
+  const [color, setColor] = useState(product.colors[0].name);
+  const [nudge, setNudge] = useState(false);
+
+  const add = () => {
+    if (!size) {
+      setNudge(true);
+      document.getElementById("size-legend")?.scrollIntoView({ block: "center", behavior: "smooth" });
+      return;
+    }
+    cart.add({ slug: product.slug, size, color, qty: 1 });
+  };
+
+  return (
+    <div className="space-y-8">
+      {product.colors.length > 1 && (
+        <fieldset>
+          <legend className="eyebrow">
+            Color <span className="ml-2 normal-case tracking-normal text-chrome">{color}</span>
+          </legend>
+          <div className="mt-3 flex gap-3">
+            {product.colors.map((c) => (
+              <label key={c.name} className="cursor-pointer">
+                <input type="radio" name="color" value={c.name} checked={color === c.name} onChange={() => setColor(c.name)} className="peer sr-only" />
+                <span
+                  className="block h-9 w-9 rounded-full ring-1 ring-white/20 ring-offset-2 ring-offset-ink transition peer-checked:ring-2 peer-checked:ring-chrome peer-focus-visible:outline peer-focus-visible:outline-1 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-silver"
+                  style={{ background: c.hex }}
+                  title={c.name}
+                />
+                <span className="sr-only">{c.name}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
+
+      {!single && (
+        <fieldset aria-describedby={nudge && !size ? "size-error" : undefined}>
+          <legend id="size-legend" className="eyebrow">Size</legend>
+          <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6">
+            {product.sizes.map((s) => (
+              <label key={s} className="cursor-pointer">
+                <input
+                  type="radio"
+                  name="size"
+                  value={s}
+                  checked={size === s}
+                  onChange={() => {
+                    setSize(s);
+                    setNudge(false);
+                  }}
+                  className="peer sr-only"
+                />
+                <span className="grid h-11 place-items-center rounded-full text-xs ring-1 ring-inset ring-white/15 transition peer-checked:bg-chrome peer-checked:text-ink peer-checked:ring-chrome peer-focus-visible:outline peer-focus-visible:outline-1 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-silver hover:ring-white/40">
+                  {s}
+                </span>
+              </label>
+            ))}
+          </div>
+          {nudge && !size && (
+            <p id="size-error" role="alert" className="mt-3 text-xs text-silver">
+              Select a size to continue.
+            </p>
+          )}
+        </fieldset>
+      )}
+
+      {/* Sticky on mobile so the CTA is always in thumb reach */}
+      <div className="sticky bottom-0 -mx-5 border-t border-white/10 bg-ink/85 px-5 py-4 backdrop-blur-md sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
+        <button type="button" onClick={add} className="pill w-full py-4">
+          Add to bag · {formatPrice(product.price)}
+        </button>
+      </div>
+    </div>
+  );
+}
