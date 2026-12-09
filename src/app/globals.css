@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #050505;        /* page black */
+  --color-coal: #0e0e0f;       /* raised black */
+  --color-concrete: #1a1a1b;   /* charcoal concrete */
+  --color-slate: #2a2a2c;
+  --color-ash: #8a8c90;        /* muted text */
+  --color-silver: #c9ccd1;
+  --color-chrome: #eef0f3;
+
+  --font-display: var(--font-syncopate), "Michroma", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: var(--color-chrome);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-silver);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 1px solid var(--color-silver);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* Wide geometric display type, the wordmark voice */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    line-height: 0.9;
+  }
+  .eyebrow {
+    font-family: var(--font-display);
+    font-size: 0.625rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--color-ash);
+  }
+
+  /* Brushed-metal gradient fill for big headlines */
+  .metal {
+    background-image: linear-gradient(
+      180deg,
+      #fdfdfd 0%,
+      #c7cad0 28%,
+      #6d7077 52%,
+      #b6b9bf 70%,
+      #3a3c40 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* Softer metal for the reflective silver logo treatment */
+  .metal-soft {
+    background-image: linear-gradient(160deg, #ffffff 0%, #d4d7dc 40%, #8e9197 65%, #e6e8eb 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    background: var(--color-chrome);
+    color: var(--color-ink);
+    padding: 0.8rem 1.6rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transition: background-color 0.2s, transform 0.2s var(--ease-out-expo);
+  }
+  .pill:hover { background: #ffffff; }
+  .pill:active { transform: scale(0.97); }
+  .pill-ghost {
+    background: transparent;
+    color: var(--color-chrome);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.25);
+  }
+  .pill-ghost:hover { background: rgb(255 255 255 / 0.06); }
+
+  /* Concrete texture: cheap layered gradients, no image request */
+  .concrete {
+    background:
+      radial-gradient(120% 80% at 20% 0%, rgb(255 255 255 / 0.05), transparent 60%),
+      radial-gradient(90% 70% at 100% 100%, rgb(255 255 255 / 0.03), transparent 60%),
+      linear-gradient(180deg, #161617, #0c0c0d);
+  }
+
+  /* Floor reflection fade under spin viewers */
+  .spin-reflection {
+    -webkit-mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.38), transparent 70%);
+    mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.38), transparent 70%);
+    filter: blur(1px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
