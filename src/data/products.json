@@ -6,14 +6,57 @@
     "gender": "unisex",
     "price": 9800,
     "currency": "usd",
-    "sizes": ["XS", "S", "M", "L", "XL", "XXL"],
-    "colors": [{ "name": "Black", "hex": "#0b0b0c" }],
-    "images": ["/spins/zip-hoodie-jacket/001.webp"],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "colors": [
+      {
+        "name": "Black",
+        "hex": "#0b0b0c"
+      }
+    ],
+    "images": [
+      "/spins/zip-hoodie-jacket/001.webp"
+    ],
     "spin": "/spins/zip-hoodie-jacket",
     "frames": 48,
     "featured": true,
     "description": "A lightweight full-zip shell with a structured hood, built to move from warm-up to cool-down without a second thought.",
-    "details": ["Four-way stretch woven shell", "Two-way YKK zip", "Zippered hand pockets", "Reflective F mark"]
+    "details": [
+      "Four-way stretch woven shell",
+      "Two-way YKK zip",
+      "Zippered hand pockets",
+      "Reflective F mark"
+    ],
+    "fit": "Regular",
+    "fitNote": "Regular fit with room to layer. True to size.",
+    "activities": [
+      "train",
+      "run",
+      "everyday"
+    ],
+    "fabric": {
+      "name": "Featherweight Woven",
+      "composition": "88% recycled nylon, 12% elastane",
+      "weight": "Lightweight",
+      "stretch": "4-way",
+      "feel": "Smooth, crisp"
+    },
+    "care": [
+      "Machine wash cold",
+      "Hang dry",
+      "Do not iron the reflective mark"
+    ],
+    "pairsWith": [
+      "performance-tee",
+      "training-shorts",
+      "cap"
+    ]
   },
   {
     "slug": "performance-tee",
@@ -22,18 +65,64 @@
     "gender": "men",
     "price": 4200,
     "currency": "usd",
-    "sizes": ["XS", "S", "M", "L", "XL", "XXL"],
-    "colors": [
-      { "name": "Black", "hex": "#0b0b0c" },
-      { "name": "Gray", "hex": "#8a8c8f" },
-      { "name": "White", "hex": "#f2f2f0" }
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
     ],
-    "images": ["/spins/performance-tee/001.webp"],
+    "colors": [
+      {
+        "name": "Black",
+        "hex": "#0b0b0c"
+      },
+      {
+        "name": "Gray",
+        "hex": "#8a8c8f"
+      },
+      {
+        "name": "White",
+        "hex": "#f2f2f0"
+      }
+    ],
+    "images": [
+      "/spins/performance-tee/001.webp"
+    ],
     "spin": "/spins/performance-tee",
     "frames": 48,
     "featured": true,
     "description": "A breathable training tee with a clean, athletic cut. Quick-dry knit that holds its shape rep after rep.",
-    "details": ["Moisture-wicking knit", "Flatlock seams", "Raglan sleeves", "Tagless neck label"]
+    "details": [
+      "Moisture-wicking knit",
+      "Flatlock seams",
+      "Raglan sleeves",
+      "Tagless neck label"
+    ],
+    "fit": "Athletic",
+    "fitNote": "Athletic fit through the chest and arms, tapered waist. Size up for a relaxed feel.",
+    "activities": [
+      "train",
+      "run"
+    ],
+    "fabric": {
+      "name": "Aero Knit",
+      "composition": "90% polyester, 10% elastane",
+      "weight": "Lightweight",
+      "stretch": "4-way",
+      "feel": "Cool, dry"
+    },
+    "care": [
+      "Machine wash cold",
+      "Tumble dry low",
+      "No fabric softener"
+    ],
+    "pairsWith": [
+      "training-shorts",
+      "zip-hoodie-jacket",
+      "cap"
+    ]
   },
   {
     "slug": "training-shorts",
@@ -42,14 +131,54 @@
     "gender": "men",
     "price": 5400,
     "currency": "usd",
-    "sizes": ["S", "M", "L", "XL", "XXL"],
-    "colors": [{ "name": "Black", "hex": "#0b0b0c" }],
-    "images": ["/spins/training-shorts/001.webp"],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "colors": [
+      {
+        "name": "Black",
+        "hex": "#0b0b0c"
+      }
+    ],
+    "images": [
+      "/spins/training-shorts/001.webp"
+    ],
     "spin": "/spins/training-shorts",
     "frames": 48,
     "featured": true,
     "description": "7\" shorts with an elastic drawcord waist and a stretch woven body. Unrestricted range of motion.",
-    "details": ["7\" inseam", "Stretch woven shell", "Internal drawcord", "Secure zip back pocket"]
+    "details": [
+      "7\" inseam",
+      "Stretch woven shell",
+      "Internal drawcord",
+      "Secure zip back pocket"
+    ],
+    "fit": "Regular",
+    "fitNote": "Sits at the waist with an above-knee 7\" inseam. True to size.",
+    "activities": [
+      "train",
+      "run"
+    ],
+    "fabric": {
+      "name": "Featherweight Woven",
+      "composition": "88% recycled nylon, 12% elastane",
+      "weight": "Lightweight",
+      "stretch": "4-way",
+      "feel": "Smooth, crisp"
+    },
+    "care": [
+      "Machine wash cold",
+      "Hang dry"
+    ],
+    "pairsWith": [
+      "performance-tee",
+      "zip-hoodie-jacket",
+      "cap"
+    ]
   },
   {
     "slug": "high-rise-leggings",
@@ -58,14 +187,57 @@
     "gender": "women",
     "price": 8800,
     "currency": "usd",
-    "sizes": ["XS", "S", "M", "L", "XL"],
-    "colors": [{ "name": "Black", "hex": "#0b0b0c" }],
-    "images": ["/spins/high-rise-leggings/001.webp"],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Black",
+        "hex": "#0b0b0c"
+      }
+    ],
+    "images": [
+      "/spins/high-rise-leggings/001.webp"
+    ],
     "spin": "/spins/high-rise-leggings",
     "frames": 48,
     "featured": true,
     "description": "Sculpting high-rise leggings in a squat-proof, second-skin knit with a no-dig waistband.",
-    "details": ["High-rise waistband", "Squat-proof knit", "Hidden waistband pocket", "25\" inseam"]
+    "details": [
+      "High-rise waistband",
+      "Squat-proof knit",
+      "Hidden waistband pocket",
+      "25\" inseam"
+    ],
+    "fit": "Tight",
+    "fitNote": "Second-skin, compressive fit. True to size; size down for more hold.",
+    "activities": [
+      "train",
+      "yoga",
+      "everyday"
+    ],
+    "fabric": {
+      "name": "Sculpt Knit",
+      "composition": "75% nylon, 25% elastane",
+      "weight": "Midweight",
+      "stretch": "4-way",
+      "feel": "Buttery, compressive"
+    },
+    "opaque": true,
+    "care": [
+      "Machine wash cold",
+      "Hang dry",
+      "No fabric softener"
+    ],
+    "pairsWith": [
+      "sports-bra",
+      "zip-hoodie-jacket",
+      "cap"
+    ]
   },
   {
     "slug": "sports-bra",
@@ -74,14 +246,57 @@
     "gender": "women",
     "price": 5200,
     "currency": "usd",
-    "sizes": ["XS", "S", "M", "L", "XL"],
-    "colors": [{ "name": "Black", "hex": "#0b0b0c" }],
-    "images": ["/spins/sports-bra/001.webp"],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Black",
+        "hex": "#0b0b0c"
+      }
+    ],
+    "images": [
+      "/spins/sports-bra/001.webp"
+    ],
     "spin": "/spins/sports-bra",
     "frames": 48,
     "featured": false,
     "description": "Medium-support bra with a scoop neck, thin straps and removable cups. Made for training days.",
-    "details": ["Medium support", "Removable cups", "Brushed elastic hem", "Quick-dry knit"]
+    "details": [
+      "Medium support",
+      "Removable cups",
+      "Brushed elastic hem",
+      "Quick-dry knit"
+    ],
+    "fit": "Tight",
+    "fitNote": "Medium support. Choose your usual bra size; between sizes, size up.",
+    "activities": [
+      "train",
+      "yoga",
+      "run"
+    ],
+    "fabric": {
+      "name": "Sculpt Knit",
+      "composition": "75% nylon, 25% elastane",
+      "weight": "Midweight",
+      "stretch": "4-way",
+      "feel": "Buttery, compressive"
+    },
+    "opaque": true,
+    "care": [
+      "Hand or machine wash cold in a bag",
+      "Hang dry"
+    ],
+    "pairsWith": [
+      "high-rise-leggings",
+      "zip-hoodie-jacket",
+      "cap"
+    ],
+    "support": "Medium"
   },
   {
     "slug": "cap",
@@ -90,13 +305,49 @@
     "gender": "unisex",
     "price": 3400,
     "currency": "usd",
-    "sizes": ["One Size"],
-    "colors": [{ "name": "Black", "hex": "#0b0b0c" }],
-    "images": ["/spins/cap/001.webp"],
+    "sizes": [
+      "One Size"
+    ],
+    "colors": [
+      {
+        "name": "Black",
+        "hex": "#0b0b0c"
+      }
+    ],
+    "images": [
+      "/spins/cap/001.webp"
+    ],
     "spin": "/spins/cap",
     "frames": 48,
     "featured": false,
     "description": "A structured six-panel cap with a curved brim and tonal F mark. Adjustable strap back.",
-    "details": ["Six-panel structured crown", "Curved brim", "Adjustable back strap", "Sweat-wicking band"]
+    "details": [
+      "Six-panel structured crown",
+      "Curved brim",
+      "Adjustable back strap",
+      "Sweat-wicking band"
+    ],
+    "fit": "Adjustable",
+    "fitNote": "One size fits most with an adjustable strap.",
+    "activities": [
+      "run",
+      "everyday"
+    ],
+    "fabric": {
+      "name": "Performance Twill",
+      "composition": "100% recycled polyester",
+      "weight": "Lightweight",
+      "stretch": "None",
+      "feel": "Structured"
+    },
+    "care": [
+      "Spot clean",
+      "Air dry"
+    ],
+    "pairsWith": [
+      "performance-tee",
+      "zip-hoodie-jacket",
+      "training-shorts"
+    ]
   }
 ]

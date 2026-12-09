@@ -4,14 +4,16 @@ import Link from "next/link";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useCart } from "@/lib/cart";
 import { formatPrice, products } from "@/lib/products";
+import { AnnouncementBar } from "./AnnouncementBar";
 import { Dialog } from "./Dialog";
-import { BagIcon, CloseIcon, MenuIcon, SearchIcon } from "./Icons";
+import { BagIcon, CloseIcon, HeartIcon, MenuIcon, SearchIcon } from "./Icons";
 
 const NAV = [
   { href: "/shop", label: "Shop all" },
   { href: "/shop?gender=men", label: "Men" },
   { href: "/shop?gender=women", label: "Women" },
   { href: "/about", label: "About" },
+  { href: "/wishlist", label: "Wishlist" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -43,11 +45,13 @@ export function Header({ mark }: { mark: ReactNode }) {
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:rounded-full focus:bg-chrome focus:px-4 focus:py-2 focus:text-ink">
         Skip to content
       </a>
+      {/* Bar slides away once you scroll; nav stays. transform only, no layout shift. */}
       <header
-        className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
-          scrolled ? "bg-ink/70 backdrop-blur-md" : "bg-transparent"
+        className={`fixed inset-x-0 top-0 z-40 transition-[transform,background-color] duration-300 ${
+          scrolled ? "-translate-y-8 bg-ink/70 backdrop-blur-md" : "translate-y-0 bg-transparent"
         }`}
       >
+        <AnnouncementBar />
         <nav aria-label="Primary" className="relative mx-auto flex h-14 max-w-7xl items-center justify-between px-3 sm:px-6">
           <Link href="/" className="flex h-10 items-center px-2" aria-label="FORME home">
             {mark}
@@ -65,6 +69,9 @@ export function Header({ mark }: { mark: ReactNode }) {
             <button type="button" className={iconBtn} aria-label="Search" onClick={() => setSearch(true)}>
               <SearchIcon />
             </button>
+            <Link href="/wishlist" className={`${iconBtn} hidden sm:grid`} aria-label="Wishlist">
+              <HeartIcon />
+            </Link>
             <button
               type="button"
               className={`${iconBtn} relative`}

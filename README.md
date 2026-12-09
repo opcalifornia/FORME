@@ -45,6 +45,19 @@ public/spins/<product-slug>/001.webp … 048.webp
 - Cart: React context + localStorage.
 - `POST /api/checkout`: re-prices every line from the catalog server-side, creates a Stripe Checkout Session, returns its URL. `/success` (verifies the session, clears the bag) and `/cancel`.
 
+## Shopper features
+
+Patterns drawn from premium athletic retailers (Lululemon, Gymshark, Alo, Vuori and others), all built in, with no third-party services:
+
+- **Announcement bar**: free-shipping threshold, returns, secure checkout (`src/components/AnnouncementBar.tsx`).
+- **Free-shipping progress** in the bag; the threshold is enforced in Stripe Checkout shipping options.
+- **Size guide + Find My Size**: measurement charts (in/cm) and a recommendation from one measurement + fit preference; picking it selects the size.
+- **Fabric & fit spec sheet** on every product (fabric, feel, weight, stretch, fit, support, squat-proof, activities, composition, care).
+- **Complete the look**: the pieces a product is styled with, sizes per piece, one "add all" button.
+- **Wishlist** (heart on every card + `/wishlist`) and **recently viewed**, stored on the device.
+- **Quick add** from product grids, **color swatches** on cards.
+- **Shop by activity** (Train / Run / Yoga / Everyday) filter and home tiles.
+
 ## Placeholders to replace
 
 | What | Where |
@@ -53,3 +66,6 @@ public/spins/<product-slug>/001.webp … 048.webp
 | Spin frames | `public/spins/<slug>/` |
 | Fabric macro shots | `public/images/detail-mesh.webp`, `detail-knit.webp` |
 | Men/Women lifestyle photos | `src/components/home/LifestyleSplit.tsx` |
+| Size charts (measurements) | `src/lib/sizing.ts` |
+| Shipping rates / free threshold / return window | `src/lib/products.ts` (`SHIPPING`, `FREE_SHIPPING_THRESHOLD`, `RETURN_DAYS`) |
+| Fabric names, fit notes, care, pairings | `src/data/products.json` |

@@ -48,7 +48,7 @@ export function Hero({ product, headline = ["Move", "better."] }: { product: Pro
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_45%_at_50%_42%,rgba(255,255,255,0.09),transparent_70%)]" />
         <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[38%] bg-[radial-gradient(70%_60%_at_50%_0%,rgba(255,255,255,0.05),transparent_70%)]" />
 
-        <div ref={intro} className="absolute top-[max(5rem,12svh)] text-center">
+        <div ref={intro} className="absolute top-[max(6.5rem,14svh)] text-center">
           <p className="eyebrow">FORME · Athletic Apparel</p>
         </div>
 

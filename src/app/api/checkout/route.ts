@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
-import { getProduct } from "@/lib/products";
+import { FREE_SHIPPING_THRESHOLD, SHIPPING, getProduct } from "@/lib/products";
 import { site } from "@/lib/site";
 
 type Line = { slug: string; size: string; color: string; qty: number };
@@ -42,6 +42,17 @@ export async function POST(req: Request) {
     });
   }
 
+  const subtotal = line_items.reduce((n, li) => n + (li.price_data?.unit_amount ?? 0) * (li.quantity ?? 1), 0);
+  const free = subtotal >= FREE_SHIPPING_THRESHOLD;
+  const rate = (name: string, amount: number, min: number, max: number): Stripe.Checkout.SessionCreateParams.ShippingOption => ({
+    shipping_rate_data: {
+      type: "fixed_amount",
+      display_name: name,
+      fixed_amount: { amount, currency: "usd" },
+      delivery_estimate: { minimum: { unit: "business_day", value: min }, maximum: { unit: "business_day", value: max } },
+    },
+  });
+
   const origin = req.headers.get("origin") || site.url;
   const stripe = new Stripe(key);
   try {
@@ -49,6 +60,10 @@ export async function POST(req: Request) {
       mode: "payment",
       line_items,
       shipping_address_collection: { allowed_countries: ["US", "CA"] },
+      shipping_options: [
+        rate(free ? "Free standard shipping" : "Standard shipping", free ? 0 : SHIPPING.standard, 3, 5),
+        rate("Express shipping", SHIPPING.express, 1, 2),
+      ],
       success_url: `${origin}/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/cancel`,
     });

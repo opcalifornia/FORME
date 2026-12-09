@@ -2,7 +2,11 @@
 
 import { useState } from "react";
 import { useCart } from "@/lib/cart";
+import { useWishlist } from "@/lib/localList";
 import { formatPrice, type Product } from "@/lib/products";
+import { chartFor } from "@/lib/sizing";
+import { HeartIcon } from "../Icons";
+import { SizeGuide } from "./SizeGuide";
 
 export function ProductBuy({ product }: { product: Product }) {
   const cart = useCart();
@@ -10,6 +14,9 @@ export function ProductBuy({ product }: { product: Product }) {
   const [size, setSize] = useState<string | null>(single ? product.sizes[0] : null);
   const [color, setColor] = useState(product.colors[0].name);
   const [nudge, setNudge] = useState(false);
+  const wish = useWishlist();
+  const saved = wish.has(product.slug);
+  const chart = chartFor(product);
 
   const add = () => {
     if (!size) {
@@ -44,8 +51,23 @@ export function ProductBuy({ product }: { product: Product }) {
       )}
 
       {!single && (
-        <fieldset aria-describedby={nudge && !size ? "size-error" : undefined}>
+        <fieldset aria-describedby={nudge && !size ? "size-error" : undefined} className="relative">
           <legend id="size-legend" className="eyebrow">Size</legend>
+          {chart && (
+            <div className="absolute right-0 top-0">
+              <SizeGuide
+                product={product}
+                chart={chart}
+                onPick={(s) => {
+                  setSize(s);
+                  setNudge(false);
+                }}
+              />
+            </div>
+          )}
+          <p className="mt-2 text-xs text-ash">
+            <span className="text-chrome/90">{product.fit} fit.</span> {product.fitNote}
+          </p>
           <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6">
             {product.sizes.map((s) => (
               <label key={s} className="cursor-pointer">
@@ -76,9 +98,20 @@ export function ProductBuy({ product }: { product: Product }) {
 
       {/* Sticky on mobile so the CTA is always in thumb reach */}
       <div className="sticky bottom-0 -mx-5 border-t border-white/10 bg-ink/85 px-5 py-4 backdrop-blur-md sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
-        <button type="button" onClick={add} className="pill w-full py-4">
-          Add to bag · {formatPrice(product.price)}
-        </button>
+        <div className="flex gap-2">
+          <button type="button" onClick={add} className="pill flex-1 py-4">
+            Add to bag · {formatPrice(product.price)}
+          </button>
+          <button
+            type="button"
+            onClick={() => wish.toggle(product.slug)}
+            aria-pressed={saved}
+            aria-label={saved ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`}
+            className="grid w-14 shrink-0 place-items-center rounded-full ring-1 ring-inset ring-white/20 transition hover:ring-white/50"
+          >
+            <HeartIcon filled={saved} />
+          </button>
+        </div>
       </div>
     </div>
   );

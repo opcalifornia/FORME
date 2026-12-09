@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { lineKey, useCart } from "@/lib/cart";
-import { formatPrice, getProduct } from "@/lib/products";
+import { FREE_SHIPPING_THRESHOLD, formatPrice, getProduct } from "@/lib/products";
 import { Dialog } from "./Dialog";
 import { CloseIcon } from "./Icons";
 
@@ -48,6 +48,7 @@ export function CartDrawer() {
           </div>
         ) : (
           <>
+            <ShippingProgress subtotal={cart.subtotal} />
             <ul className="flex-1 divide-y divide-white/5 overflow-y-auto px-5">
               {cart.lines.map((l) => {
                 const p = getProduct(l.slug);
@@ -95,5 +96,24 @@ export function CartDrawer() {
         )}
       </div>
     </Dialog>
+  );
+}
+
+function ShippingProgress({ subtotal }: { subtotal: number }) {
+  const left = FREE_SHIPPING_THRESHOLD - subtotal;
+  const pct = Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100);
+  return (
+    <div className="border-b border-white/10 px-5 py-4">
+      <p className="text-xs text-chrome" aria-live="polite">
+        {left > 0 ? (
+          <>You&rsquo;re <strong className="font-semibold">{formatPrice(left)}</strong> away from free shipping</>
+        ) : (
+          "You’ve unlocked free shipping"
+        )}
+      </p>
+      <div className="mt-2.5 h-[3px] overflow-hidden rounded-full bg-white/10" role="progressbar" aria-label="Progress to free shipping" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(pct)}>
+        <div className="h-full rounded-full bg-gradient-to-r from-ash via-silver to-chrome transition-[width] duration-700 ease-out-expo" style={{ width: `${pct}%` }} />
+      </div>
+    </div>
   );
 }

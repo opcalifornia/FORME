@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ProductCard } from "@/components/ProductCard";
-import { categories, products, type Category } from "@/lib/products";
+import { activities, activityLabel, categories, products, type Activity, type Category } from "@/lib/products";
 
 export const metadata: Metadata = {
   title: "Shop",
@@ -16,19 +16,24 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
   const category = (categories as readonly string[]).includes(String(sp.category)) ? (sp.category as Category) : "all";
   const gender = (genders as readonly string[]).includes(String(sp.gender)) ? (sp.gender as (typeof genders)[number]) : "all";
 
+  const activity = (activities as readonly string[]).includes(String(sp.activity)) ? (sp.activity as Activity) : null;
+
   const list = products.filter(
     (p) =>
       (category === "all" || p.category === category) &&
+      (!activity || p.activities.includes(activity)) &&
       // unisex pieces show in both men's and women's views
       (gender === "all" || p.gender === gender || p.gender === "unisex"),
   );
 
-  const href = (next: { category?: string; gender?: string }) => {
+  const href = (next: { category?: string; gender?: string; activity?: string | null }) => {
     const q = new URLSearchParams();
     const c = next.category ?? category;
     const g = next.gender ?? gender;
+    const a = next.activity === undefined ? activity : next.activity;
     if (c !== "all") q.set("category", c);
     if (g !== "all") q.set("gender", g);
+    if (a) q.set("activity", a);
     const s = q.toString();
     return s ? `/shop?${s}` : "/shop";
   };
@@ -39,8 +44,11 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
     }`;
 
   return (
-    <div className="mx-auto max-w-7xl px-4 pb-24 pt-24 sm:px-6">
-      <p className="eyebrow px-1">{gender === "all" ? "All" : gender === "men" ? "Men" : "Women"}</p>
+    <div className="mx-auto max-w-7xl px-4 pb-24 pt-28 sm:px-6">
+      <p className="eyebrow px-1">
+        {gender === "all" ? "All" : gender === "men" ? "Men" : "Women"}
+        {activity && ` · ${activityLabel[activity]}`}
+      </p>
       <h1 className="display metal mt-3 px-1 text-4xl sm:text-6xl">Shop</h1>
 
       <nav aria-label="Filter" className="mt-8 space-y-3">
@@ -49,6 +57,15 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
             <li key={c}>
               <Link href={href({ category: c })} className={chip(c === category)} aria-current={c === category ? "page" : undefined} scroll={false}>
                 {c === "all" ? "All" : c}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <ul className="-mx-4 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none]" aria-label="Activity">
+          {[null, ...activities].map((a) => (
+            <li key={a ?? "any"}>
+              <Link href={href({ activity: a })} scroll={false} aria-current={a === activity ? "page" : undefined} className={chip(a === activity)}>
+                {a ? activityLabel[a] : "Any activity"}
               </Link>
             </li>
           ))}

@@ -3,6 +3,7 @@ import { FeatureStrip } from "@/components/home/FeatureStrip";
 import { Featured } from "@/components/home/Featured";
 import { Hero } from "@/components/home/Hero";
 import { LifestyleSplit } from "@/components/home/LifestyleSplit";
+import { ShopByActivity } from "@/components/home/ShopByActivity";
 import { getProduct } from "@/lib/products";
 
 export default function Home() {
@@ -13,6 +14,7 @@ export default function Home() {
       <FeatureStrip />
       <FabricDetail />
       <Featured />
+      <ShopByActivity />
       <LifestyleSplit />
     </>
   );

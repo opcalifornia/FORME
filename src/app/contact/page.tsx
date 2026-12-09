@@ -15,7 +15,7 @@ const faqs = [
 
 export default function ContactPage() {
   return (
-    <div className="mx-auto max-w-5xl px-6 pb-24 pt-28">
+    <div className="mx-auto max-w-5xl px-6 pb-24 pt-32">
       <p className="eyebrow">Contact</p>
       <h1 className="display metal mt-4 text-4xl sm:text-6xl">Get in touch</h1>
       <div className="mt-14 grid gap-16 lg:grid-cols-[1.3fr_1fr]">
