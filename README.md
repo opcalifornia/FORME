@@ -64,6 +64,12 @@ collections and sort orders live in `src/lib/products.ts`. Listing pages share o
 (`src/components/plp/ProductListing.tsx`): multi-select filters with live counts, sort, removable chips,
 mobile Filter & Sort drawer, all mirrored in the URL and server-rendered.
 
+## Shareable demo (Claude artifact)
+
+`demo/template.html` is a self-contained, clickable copy of the store (hash-routed views, same catalog and
+imagery) for sharing as a Claude artifact. Rebuild it with `python3 scripts/build-demo.py` (output: `demo/dist/`).
+Checkout in the demo only shows a note; real payments run on the deployed Next.js site.
+
 ## Shopper features
 
 Patterns drawn from premium athletic retailers (Lululemon, Gymshark, Alo, Vuori and others), all built in, with no third-party services:
