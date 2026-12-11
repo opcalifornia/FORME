@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { useCart } from "@/lib/cart";
-import { formatPrice, getProduct, type Product } from "@/lib/products";
+import { formatPrice, getProduct, productImage, type Product } from "@/lib/products";
 
 /**
  * "Buy the outfit": the pieces this product is styled with, each with its own size
@@ -34,7 +34,7 @@ export function CompleteTheLook({ product }: { product: Product }) {
   };
 
   return (
-    <section aria-labelledby="look-h" className="mx-auto max-w-7xl px-4 pt-16 sm:px-6">
+    <section aria-labelledby="look-h" className="mx-auto max-w-[1600px] px-4 pt-16 sm:px-6 lg:px-10">
       <div className="px-1">
         <p className="eyebrow">Wear it with</p>
         <h2 id="look-h" className="display metal mt-3 text-2xl sm:text-4xl">Complete the look</h2>
@@ -60,7 +60,7 @@ export function CompleteTheLook({ product }: { product: Product }) {
                 className="h-4 w-4 shrink-0 accent-[#eef0f3]"
               />
               <Link href={`/product/${p.slug}`} tabIndex={-1} aria-hidden className="concrete relative h-20 w-16 shrink-0 overflow-hidden rounded-md">
-                <Image src={p.images[0]} alt="" fill sizes="64px" className="object-contain p-1" />
+                <Image src={productImage(p)} alt="" fill sizes="64px" className="object-contain p-1" />
               </Link>
               <div className="min-w-0 flex-1">
                 <Link href={`/product/${p.slug}`} className="block truncate text-sm hover:underline">{p.name}</Link>

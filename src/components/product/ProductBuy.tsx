@@ -1,18 +1,19 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { useCart } from "@/lib/cart";
 import { useWishlist } from "@/lib/localList";
-import { formatPrice, type Product } from "@/lib/products";
+import { formatPrice, productImage, type Product } from "@/lib/products";
 import { chartFor } from "@/lib/sizing";
 import { HeartIcon } from "../Icons";
 import { SizeGuide } from "./SizeGuide";
 
-export function ProductBuy({ product }: { product: Product }) {
+export function ProductBuy({ product, color: colorSlug, onColor }: { product: Product; color: string; onColor: (slug: string) => void }) {
   const cart = useCart();
   const single = product.sizes.length === 1;
   const [size, setSize] = useState<string | null>(single ? product.sizes[0] : null);
-  const [color, setColor] = useState(product.colors[0].name);
+  const color = product.colors.find((c) => c.slug === colorSlug)?.name ?? product.colors[0].name;
   const [nudge, setNudge] = useState(false);
   const wish = useWishlist();
   const saved = wish.has(product.slug);
@@ -34,15 +35,14 @@ export function ProductBuy({ product }: { product: Product }) {
           <legend className="eyebrow">
             Color <span className="ml-2 normal-case tracking-normal text-chrome">{color}</span>
           </legend>
-          <div className="mt-3 flex gap-3">
+          {/* Colorway thumbnails, as on Nike/Adidas PDPs */}
+          <div className="mt-3 flex flex-wrap gap-2">
             {product.colors.map((c) => (
-              <label key={c.name} className="cursor-pointer">
-                <input type="radio" name="color" value={c.name} checked={color === c.name} onChange={() => setColor(c.name)} className="peer sr-only" />
-                <span
-                  className="block h-9 w-9 rounded-full ring-1 ring-white/20 ring-offset-2 ring-offset-ink transition peer-checked:ring-2 peer-checked:ring-chrome peer-focus-visible:outline peer-focus-visible:outline-1 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-silver"
-                  style={{ background: c.hex }}
-                  title={c.name}
-                />
+              <label key={c.slug} className="cursor-pointer">
+                <input type="radio" name="color" value={c.slug} checked={colorSlug === c.slug} onChange={() => onColor(c.slug)} className="peer sr-only" />
+                <span className="concrete relative block h-20 w-16 overflow-hidden rounded-lg ring-1 ring-white/15 transition peer-checked:ring-2 peer-checked:ring-chrome peer-focus-visible:outline peer-focus-visible:outline-1 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-silver hover:ring-white/40">
+                  <Image src={productImage(product, c.slug)} alt="" fill sizes="64px" className="object-contain p-1.5" />
+                </span>
                 <span className="sr-only">{c.name}</span>
               </label>
             ))}

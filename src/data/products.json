@@ -1,353 +1,1948 @@
 [
-  {
-    "slug": "zip-hoodie-jacket",
-    "name": "Zip Hoodie Jacket",
-    "category": "outerwear",
-    "gender": "unisex",
-    "price": 9800,
-    "currency": "usd",
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "colors": [
-      {
-        "name": "Black",
-        "hex": "#0b0b0c"
-      }
-    ],
-    "images": [
-      "/spins/zip-hoodie-jacket/001.webp"
-    ],
-    "spin": "/spins/zip-hoodie-jacket",
-    "frames": 48,
-    "featured": true,
-    "description": "A lightweight full-zip shell with a structured hood, built to move from warm-up to cool-down without a second thought.",
-    "details": [
-      "Four-way stretch woven shell",
-      "Two-way YKK zip",
-      "Zippered hand pockets",
-      "Reflective F mark"
-    ],
-    "fit": "Regular",
-    "fitNote": "Regular fit with room to layer. True to size.",
-    "activities": [
-      "train",
-      "run",
-      "everyday"
-    ],
-    "fabric": {
-      "name": "Featherweight Woven",
-      "composition": "88% recycled nylon, 12% elastane",
-      "weight": "Lightweight",
-      "stretch": "4-way",
-      "feel": "Smooth, crisp"
-    },
-    "care": [
-      "Machine wash cold",
-      "Hang dry",
-      "Do not iron the reflective mark"
-    ],
-    "pairsWith": [
-      "performance-tee",
-      "training-shorts",
-      "cap"
-    ]
+ {
+  "slug": "zip-hoodie-jacket",
+  "name": "Zip Hoodie Jacket",
+  "gender": "men",
+  "category": "hoodies-jackets",
+  "type": "jacket",
+  "collection": "core",
+  "price": 9800,
+  "currency": "usd",
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "colors": [
+   {
+    "slug": "black",
+    "name": "Black",
+    "hex": "#0b0b0c"
+   },
+   {
+    "slug": "charcoal",
+    "name": "Charcoal",
+    "hex": "#2b2c2f"
+   }
+  ],
+  "spin": "/spins/zip-hoodie-jacket",
+  "frames": 48,
+  "featured": true,
+  "badges": [
+   "bestseller"
+  ],
+  "releasedAt": "2026-03-01",
+  "rank": 2,
+  "description": "A lightweight full-zip shell with a structured hood, built to move from warm-up to cool-down without a second thought.",
+  "details": [
+   "Four-way stretch woven shell",
+   "Two-way YKK zip",
+   "Zippered hand pockets",
+   "Reflective F mark"
+  ],
+  "fit": "Regular",
+  "fitNote": "Regular fit with room to layer. True to size.",
+  "activities": [
+   "train",
+   "run",
+   "everyday"
+  ],
+  "fabric": {
+   "name": "Featherweight Woven",
+   "composition": "88% recycled nylon, 12% elastane",
+   "weight": "Lightweight",
+   "stretch": "4-way",
+   "feel": "Smooth, crisp"
   },
-  {
-    "slug": "performance-tee",
-    "name": "Performance Tee",
-    "category": "tops",
-    "gender": "men",
-    "price": 4200,
-    "currency": "usd",
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "colors": [
-      {
-        "name": "Black",
-        "hex": "#0b0b0c"
-      },
-      {
-        "name": "Gray",
-        "hex": "#8a8c8f"
-      },
-      {
-        "name": "White",
-        "hex": "#f2f2f0"
-      }
-    ],
-    "images": [
-      "/spins/performance-tee/001.webp"
-    ],
-    "spin": "/spins/performance-tee",
-    "frames": 48,
-    "featured": true,
-    "description": "A breathable training tee with a clean, athletic cut. Quick-dry knit that holds its shape rep after rep.",
-    "details": [
-      "Moisture-wicking knit",
-      "Flatlock seams",
-      "Raglan sleeves",
-      "Tagless neck label"
-    ],
-    "fit": "Athletic",
-    "fitNote": "Athletic fit through the chest and arms, tapered waist. Size up for a relaxed feel.",
-    "activities": [
-      "train",
-      "run"
-    ],
-    "fabric": {
-      "name": "Aero Knit",
-      "composition": "90% polyester, 10% elastane",
-      "weight": "Lightweight",
-      "stretch": "4-way",
-      "feel": "Cool, dry"
-    },
-    "care": [
-      "Machine wash cold",
-      "Tumble dry low",
-      "No fabric softener"
-    ],
-    "pairsWith": [
-      "training-shorts",
-      "zip-hoodie-jacket",
-      "cap"
-    ]
+  "care": [
+   "Machine wash cold",
+   "Hang dry",
+   "Do not iron the reflective mark"
+  ],
+  "pairsWith": [
+   "performance-tee",
+   "training-shorts",
+   "cap"
+  ]
+ },
+ {
+  "slug": "performance-tee",
+  "name": "Performance Tee",
+  "gender": "men",
+  "category": "tops",
+  "type": "tee",
+  "collection": "core",
+  "price": 4200,
+  "currency": "usd",
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "colors": [
+   {
+    "slug": "black",
+    "name": "Black",
+    "hex": "#0b0b0c"
+   },
+   {
+    "slug": "gray",
+    "name": "Heather Gray",
+    "hex": "#8a8c8f"
+   },
+   {
+    "slug": "white",
+    "name": "White",
+    "hex": "#f2f2f0"
+   }
+  ],
+  "spin": "/spins/performance-tee",
+  "frames": 48,
+  "featured": true,
+  "badges": [
+   "bestseller"
+  ],
+  "releasedAt": "2026-02-01",
+  "rank": 1,
+  "description": "A breathable training tee with a clean, athletic cut. Quick-dry knit that holds its shape rep after rep.",
+  "details": [
+   "Moisture-wicking knit",
+   "Flatlock seams",
+   "Raglan sleeves",
+   "Tagless neck label"
+  ],
+  "fit": "Athletic",
+  "fitNote": "Athletic fit through the chest and arms, tapered waist. Size up for a relaxed feel.",
+  "activities": [
+   "train",
+   "run"
+  ],
+  "fabric": {
+   "name": "Aero Knit",
+   "composition": "90% polyester, 10% elastane",
+   "weight": "Ultralight",
+   "stretch": "4-way",
+   "feel": "Cool, dry"
   },
-  {
-    "slug": "training-shorts",
-    "name": "Training Shorts",
-    "category": "bottoms",
-    "gender": "men",
-    "price": 5400,
-    "currency": "usd",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "colors": [
-      {
-        "name": "Black",
-        "hex": "#0b0b0c"
-      }
-    ],
-    "images": [
-      "/spins/training-shorts/001.webp"
-    ],
-    "spin": "/spins/training-shorts",
-    "frames": 48,
-    "featured": true,
-    "description": "7\" shorts with an elastic drawcord waist and a stretch woven body. Unrestricted range of motion.",
-    "details": [
-      "7\" inseam",
-      "Stretch woven shell",
-      "Internal drawcord",
-      "Secure zip back pocket"
-    ],
-    "fit": "Regular",
-    "fitNote": "Sits at the waist with an above-knee 7\" inseam. True to size.",
-    "activities": [
-      "train",
-      "run"
-    ],
-    "fabric": {
-      "name": "Featherweight Woven",
-      "composition": "88% recycled nylon, 12% elastane",
-      "weight": "Lightweight",
-      "stretch": "4-way",
-      "feel": "Smooth, crisp"
-    },
-    "care": [
-      "Machine wash cold",
-      "Hang dry"
-    ],
-    "pairsWith": [
-      "performance-tee",
-      "zip-hoodie-jacket",
-      "cap"
-    ]
+  "care": [
+   "Machine wash cold",
+   "Tumble dry low",
+   "No fabric softener"
+  ],
+  "pairsWith": [
+   "training-shorts",
+   "zip-hoodie-jacket",
+   "cap"
+  ]
+ },
+ {
+  "slug": "training-shorts",
+  "name": "Training Shorts 7\"",
+  "gender": "men",
+  "category": "shorts",
+  "type": "shorts",
+  "collection": "core",
+  "price": 5400,
+  "currency": "usd",
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "colors": [
+   {
+    "slug": "black",
+    "name": "Black",
+    "hex": "#0b0b0c"
+   },
+   {
+    "slug": "charcoal",
+    "name": "Charcoal",
+    "hex": "#2b2c2f"
+   }
+  ],
+  "spin": "/spins/training-shorts",
+  "frames": 48,
+  "featured": true,
+  "badges": [
+   "bestseller"
+  ],
+  "releasedAt": "2026-02-01",
+  "rank": 3,
+  "description": "7\" shorts with an elastic drawcord waist and a stretch woven body. Unrestricted range of motion.",
+  "details": [
+   "7\" inseam",
+   "Stretch woven shell",
+   "Internal drawcord",
+   "Secure zip back pocket"
+  ],
+  "fit": "Regular",
+  "fitNote": "Sits at the waist with an above-knee 7\" inseam. True to size.",
+  "activities": [
+   "train",
+   "run"
+  ],
+  "fabric": {
+   "name": "Featherweight Woven",
+   "composition": "88% recycled nylon, 12% elastane",
+   "weight": "Lightweight",
+   "stretch": "4-way",
+   "feel": "Smooth, crisp"
   },
-  {
-    "slug": "high-rise-leggings",
-    "name": "High-Rise Leggings",
-    "category": "bottoms",
-    "gender": "women",
-    "price": 8800,
-    "currency": "usd",
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Black",
-        "hex": "#0b0b0c"
-      }
-    ],
-    "images": [
-      "/spins/high-rise-leggings/001.webp"
-    ],
-    "spin": "/spins/high-rise-leggings",
-    "frames": 48,
-    "featured": true,
-    "description": "Sculpting high-rise leggings in a squat-proof, second-skin knit with a no-dig waistband.",
-    "details": [
-      "High-rise waistband",
-      "Squat-proof knit",
-      "Hidden waistband pocket",
-      "25\" inseam"
-    ],
-    "fit": "Tight",
-    "fitNote": "Second-skin, compressive fit. True to size; size down for more hold.",
-    "activities": [
-      "train",
-      "yoga",
-      "everyday"
-    ],
-    "fabric": {
-      "name": "Sculpt Knit",
-      "composition": "75% nylon, 25% elastane",
-      "weight": "Midweight",
-      "stretch": "4-way",
-      "feel": "Buttery, compressive"
-    },
-    "opaque": true,
-    "care": [
-      "Machine wash cold",
-      "Hang dry",
-      "No fabric softener"
-    ],
-    "pairsWith": [
-      "sports-bra",
-      "zip-hoodie-jacket",
-      "cap"
-    ]
+  "care": [
+   "Machine wash cold",
+   "Hang dry"
+  ],
+  "pairsWith": [
+   "performance-tee",
+   "zip-hoodie-jacket",
+   "crew-socks-3-pack"
+  ]
+ },
+ {
+  "slug": "aero-run-tee",
+  "name": "Aero Run Tee",
+  "gender": "men",
+  "category": "tops",
+  "type": "tee",
+  "collection": "aero",
+  "price": 4800,
+  "currency": "usd",
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "colors": [
+   {
+    "slug": "black",
+    "name": "Black",
+    "hex": "#0b0b0c"
+   },
+   {
+    "slug": "white",
+    "name": "White",
+    "hex": "#f2f2f0"
+   }
+  ],
+  "spin": "/spins/aero-run-tee",
+  "frames": 48,
+  "featured": false,
+  "badges": [
+   "new"
+  ],
+  "releasedAt": "2026-11-20",
+  "rank": 8,
+  "description": "An ultralight, perforated run tee that dries before you've cooled down. Built for tempo days and race morning.",
+  "details": [
+   "Laser-perforated back panel",
+   "Bonded hem",
+   "Reflective details",
+   "Anti-odor finish"
+  ],
+  "fit": "Slim",
+  "fitNote": "Slim, close-to-body fit for zero flap. Size up for a regular fit.",
+  "activities": [
+   "run"
+  ],
+  "fabric": {
+   "name": "Aero Knit",
+   "composition": "90% polyester, 10% elastane",
+   "weight": "Ultralight",
+   "stretch": "4-way",
+   "feel": "Cool, dry"
   },
-  {
-    "slug": "sports-bra",
-    "name": "Sports Bra",
-    "category": "tops",
-    "gender": "women",
-    "price": 5200,
-    "currency": "usd",
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Black",
-        "hex": "#0b0b0c"
-      }
-    ],
-    "images": [
-      "/spins/sports-bra/001.webp"
-    ],
-    "spin": "/spins/sports-bra",
-    "frames": 48,
-    "featured": false,
-    "description": "Medium-support bra with a scoop neck, thin straps and removable cups. Made for training days.",
-    "details": [
-      "Medium support",
-      "Removable cups",
-      "Brushed elastic hem",
-      "Quick-dry knit"
-    ],
-    "fit": "Tight",
-    "fitNote": "Medium support. Choose your usual bra size; between sizes, size up.",
-    "activities": [
-      "train",
-      "yoga",
-      "run"
-    ],
-    "fabric": {
-      "name": "Sculpt Knit",
-      "composition": "75% nylon, 25% elastane",
-      "weight": "Midweight",
-      "stretch": "4-way",
-      "feel": "Buttery, compressive"
-    },
-    "opaque": true,
-    "care": [
-      "Hand or machine wash cold in a bag",
-      "Hang dry"
-    ],
-    "pairsWith": [
-      "high-rise-leggings",
-      "zip-hoodie-jacket",
-      "cap"
-    ],
-    "support": "Medium"
+  "care": [
+   "Machine wash cold",
+   "Tumble dry low",
+   "No fabric softener"
+  ],
+  "pairsWith": [
+   "aero-run-shorts-5",
+   "aero-run-jacket",
+   "run-cap"
+  ]
+ },
+ {
+  "slug": "aero-run-shorts-5",
+  "name": "Aero Run Shorts 5\"",
+  "gender": "men",
+  "category": "shorts",
+  "type": "shorts",
+  "collection": "aero",
+  "price": 5800,
+  "currency": "usd",
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "colors": [
+   {
+    "slug": "black",
+    "name": "Black",
+    "hex": "#0b0b0c"
+   }
+  ],
+  "spin": "/spins/aero-run-shorts-5",
+  "frames": 48,
+  "featured": false,
+  "badges": [
+   "new"
+  ],
+  "releasedAt": "2026-11-20",
+  "rank": 9,
+  "description": "Split-hem 5\" run shorts with a breathable liner and a zip pocket sized for a phone.",
+  "details": [
+   "5\" inseam with liner",
+   "Split hem",
+   "Back zip phone pocket",
+   "Reflective details"
+  ],
+  "fit": "Regular",
+  "fitNote": "5\" inseam with built-in liner. True to size.",
+  "activities": [
+   "run"
+  ],
+  "fabric": {
+   "name": "Featherweight Woven",
+   "composition": "88% recycled nylon, 12% elastane",
+   "weight": "Lightweight",
+   "stretch": "4-way",
+   "feel": "Smooth, crisp"
   },
-  {
-    "slug": "cap",
-    "name": "Cap",
-    "category": "accessories",
-    "gender": "unisex",
-    "price": 3400,
-    "currency": "usd",
-    "sizes": [
-      "One Size"
-    ],
-    "colors": [
-      {
-        "name": "Black",
-        "hex": "#0b0b0c"
-      }
-    ],
-    "images": [
-      "/spins/cap/001.webp"
-    ],
-    "spin": "/spins/cap",
-    "frames": 48,
-    "featured": false,
-    "description": "A structured six-panel cap with a curved brim and tonal F mark. Adjustable strap back.",
-    "details": [
-      "Six-panel structured crown",
-      "Curved brim",
-      "Adjustable back strap",
-      "Sweat-wicking band"
-    ],
-    "fit": "Adjustable",
-    "fitNote": "One size fits most with an adjustable strap.",
-    "activities": [
-      "run",
-      "everyday"
-    ],
-    "fabric": {
-      "name": "Performance Twill",
-      "composition": "100% recycled polyester",
-      "weight": "Lightweight",
-      "stretch": "None",
-      "feel": "Structured"
-    },
-    "care": [
-      "Spot clean",
-      "Air dry"
-    ],
-    "pairsWith": [
-      "performance-tee",
-      "zip-hoodie-jacket",
-      "training-shorts"
-    ]
-  }
+  "care": [
+   "Machine wash cold",
+   "Hang dry"
+  ],
+  "pairsWith": [
+   "aero-run-tee",
+   "aero-run-jacket",
+   "run-cap"
+  ]
+ },
+ {
+  "slug": "aero-run-jacket",
+  "name": "Aero Run Jacket",
+  "gender": "men",
+  "category": "hoodies-jackets",
+  "type": "jacket",
+  "collection": "aero",
+  "price": 12800,
+  "currency": "usd",
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "colors": [
+   {
+    "slug": "black",
+    "name": "Black",
+    "hex": "#0b0b0c"
+   },
+   {
+    "slug": "silver",
+    "name": "Silver",
+    "hex": "#c9ccd1"
+   }
+  ],
+  "spin": "/spins/aero-run-jacket",
+  "frames": 48,
+  "featured": false,
+  "badges": [
+   "new"
+  ],
+  "releasedAt": "2026-11-25",
+  "rank": 6,
+  "description": "A packable, water-repellent shell for wet miles. Folds into its own chest pocket.",
+  "details": [
+   "Water-repellent ripstop",
+   "Packs into chest pocket",
+   "Laser-cut vents",
+   "360\u00b0 reflectivity"
+  ],
+  "fit": "Regular",
+  "fitNote": "Regular fit with room for a base layer. True to size.",
+  "activities": [
+   "run"
+  ],
+  "fabric": {
+   "name": "Ripstop Shell",
+   "composition": "100% recycled nylon, water-repellent finish",
+   "weight": "Midweight",
+   "stretch": "None",
+   "feel": "Crisp, durable"
+  },
+  "care": [
+   "Machine wash cold",
+   "Hang dry",
+   "Do not tumble dry"
+  ],
+  "pairsWith": [
+   "aero-run-tee",
+   "aero-run-shorts-5",
+   "run-cap"
+  ]
+ },
+ {
+  "slug": "training-tank",
+  "name": "Training Tank",
+  "gender": "men",
+  "category": "tops",
+  "type": "tank",
+  "collection": "core",
+  "price": 3600,
+  "currency": "usd",
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "colors": [
+   {
+    "slug": "black",
+    "name": "Black",
+    "hex": "#0b0b0c"
+   },
+   {
+    "slug": "gray",
+    "name": "Heather Gray",
+    "hex": "#8a8c8f"
+   }
+  ],
+  "spin": "/spins/training-tank",
+  "frames": 48,
+  "featured": false,
+  "badges": [],
+  "releasedAt": "2026-05-01",
+  "rank": 14,
+  "description": "A lightweight tank with deep armholes for full range of motion under the bar.",
+  "details": [
+   "Dropped armholes",
+   "Quick-dry knit",
+   "Curved hem",
+   "Tagless"
+  ],
+  "fit": "Athletic",
+  "fitNote": "Athletic fit with dropped armholes. True to size.",
+  "activities": [
+   "train"
+  ],
+  "fabric": {
+   "name": "Aero Knit",
+   "composition": "90% polyester, 10% elastane",
+   "weight": "Ultralight",
+   "stretch": "4-way",
+   "feel": "Cool, dry"
+  },
+  "care": [
+   "Machine wash cold",
+   "Tumble dry low",
+   "No fabric softener"
+  ],
+  "pairsWith": [
+   "training-shorts",
+   "tech-training-pants",
+   "cap"
+  ]
+ },
+ {
+  "slug": "long-sleeve-training-top",
+  "name": "Long Sleeve Training Top",
+  "gender": "men",
+  "category": "tops",
+  "type": "longsleeve",
+  "collection": "core",
+  "price": 5800,
+  "currency": "usd",
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "colors": [
+   {
+    "slug": "black",
+    "name": "Black",
+    "hex": "#0b0b0c"
+   },
+   {
+    "slug": "charcoal",
+    "name": "Charcoal",
+    "hex": "#2b2c2f"
+   }
+  ],
+  "spin": "/spins/long-sleeve-training-top",
+  "frames": 48,
+  "featured": false,
+  "badges": [],
+  "releasedAt": "2026-08-15",
+  "rank": 12,
+  "description": "A long sleeve layer for cold warm-ups with thumbholes and a fitted cuff.",
+  "details": [
+   "Thumbhole cuffs",
+   "Raglan sleeves",
+   "Quick-dry knit",
+   "Flatlock seams"
+  ],
+  "fit": "Athletic",
+  "fitNote": "Athletic fit with thumbholes. True to size.",
+  "activities": [
+   "train",
+   "run"
+  ],
+  "fabric": {
+   "name": "Aero Knit",
+   "composition": "90% polyester, 10% elastane",
+   "weight": "Ultralight",
+   "stretch": "4-way",
+   "feel": "Cool, dry"
+  },
+  "care": [
+   "Machine wash cold",
+   "Tumble dry low",
+   "No fabric softener"
+  ],
+  "pairsWith": [
+   "tech-training-pants",
+   "training-shorts",
+   "beanie"
+  ]
+ },
+ {
+  "slug": "heavyweight-hoodie",
+  "name": "Heavyweight Hoodie",
+  "gender": "men",
+  "category": "hoodies-jackets",
+  "type": "hoodie",
+  "collection": "offduty",
+  "price": 8800,
+  "currency": "usd",
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "colors": [
+   {
+    "slug": "black",
+    "name": "Black",
+    "hex": "#0b0b0c"
+   },
+   {
+    "slug": "gray",
+    "name": "Heather Gray",
+    "hex": "#8a8c8f"
+   },
+   {
+    "slug": "stone",
+    "name": "Stone",
+    "hex": "#b9b6ae"
+   }
+  ],
+  "spin": "/spins/heavyweight-hoodie",
+  "frames": 48,
+  "featured": false,
+  "badges": [
+   "bestseller"
+  ],
+  "releasedAt": "2026-01-15",
+  "rank": 4,
+  "description": "A 450gsm loopback hoodie with a structured hood. The one you'll wear after every session.",
+  "details": [
+   "450gsm loopback cotton",
+   "Double-layer hood",
+   "Kangaroo pocket",
+   "Ribbed cuffs and hem"
+  ],
+  "fit": "Relaxed",
+  "fitNote": "Relaxed, boxy fit. Size down for a closer fit.",
+  "activities": [
+   "everyday"
+  ],
+  "fabric": {
+   "name": "Heavy Loopback",
+   "composition": "80% cotton, 20% recycled polyester",
+   "weight": "Heavyweight",
+   "stretch": "Minimal",
+   "feel": "Soft, structured"
+  },
+  "care": [
+   "Machine wash cold inside out",
+   "Tumble dry low"
+  ],
+  "pairsWith": [
+   "tapered-joggers",
+   "oversized-tee",
+   "beanie"
+  ]
+ },
+ {
+  "slug": "tapered-joggers",
+  "name": "Tapered Joggers",
+  "gender": "men",
+  "category": "pants",
+  "type": "joggers",
+  "collection": "offduty",
+  "price": 8400,
+  "currency": "usd",
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "colors": [
+   {
+    "slug": "black",
+    "name": "Black",
+    "hex": "#0b0b0c"
+   },
+   {
+    "slug": "charcoal",
+    "name": "Charcoal",
+    "hex": "#2b2c2f"
+   }
+  ],
+  "spin": "/spins/tapered-joggers",
+  "frames": 48,
+  "featured": false,
+  "badges": [],
+  "releasedAt": "2026-01-15",
+  "rank": 11,
+  "description": "Heavyweight joggers with a tapered leg and a clean, cuffed finish.",
+  "details": [
+   "450gsm loopback cotton",
+   "Elastic drawcord waist",
+   "Zip back pocket",
+   "Ribbed cuffs"
+  ],
+  "fit": "Tapered",
+  "fitNote": "Relaxed through the thigh, tapered to the ankle. True to size.",
+  "activities": [
+   "everyday"
+  ],
+  "fabric": {
+   "name": "Heavy Loopback",
+   "composition": "80% cotton, 20% recycled polyester",
+   "weight": "Heavyweight",
+   "stretch": "Minimal",
+   "feel": "Soft, structured"
+  },
+  "care": [
+   "Machine wash cold inside out",
+   "Tumble dry low"
+  ],
+  "pairsWith": [
+   "heavyweight-hoodie",
+   "oversized-tee",
+   "beanie"
+  ]
+ },
+ {
+  "slug": "tech-training-pants",
+  "name": "Tech Training Pants",
+  "gender": "men",
+  "category": "pants",
+  "type": "joggers",
+  "collection": "core",
+  "price": 9200,
+  "currency": "usd",
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "colors": [
+   {
+    "slug": "black",
+    "name": "Black",
+    "hex": "#0b0b0c"
+   }
+  ],
+  "spin": "/spins/tech-training-pants",
+  "frames": 48,
+  "featured": false,
+  "badges": [],
+  "releasedAt": "2026-06-01",
+  "rank": 10,
+  "description": "Four-way stretch woven pants that move like shorts and look sharp enough for the street.",
+  "details": [
+   "Four-way stretch woven",
+   "Zip ankle openings",
+   "Zip pockets",
+   "Gusseted crotch"
+  ],
+  "fit": "Tapered",
+  "fitNote": "Slim tapered fit with stretch. True to size.",
+  "activities": [
+   "train",
+   "everyday"
+  ],
+  "fabric": {
+   "name": "Featherweight Woven",
+   "composition": "88% recycled nylon, 12% elastane",
+   "weight": "Lightweight",
+   "stretch": "4-way",
+   "feel": "Smooth, crisp"
+  },
+  "care": [
+   "Machine wash cold",
+   "Hang dry"
+  ],
+  "pairsWith": [
+   "long-sleeve-training-top",
+   "zip-hoodie-jacket",
+   "cap"
+  ]
+ },
+ {
+  "slug": "oversized-tee",
+  "name": "Oversized Tee",
+  "gender": "men",
+  "category": "tops",
+  "type": "tee",
+  "collection": "offduty",
+  "price": 4400,
+  "currency": "usd",
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "colors": [
+   {
+    "slug": "black",
+    "name": "Black",
+    "hex": "#0b0b0c"
+   },
+   {
+    "slug": "white",
+    "name": "White",
+    "hex": "#f2f2f0"
+   },
+   {
+    "slug": "gray",
+    "name": "Heather Gray",
+    "hex": "#8a8c8f"
+   }
+  ],
+  "spin": "/spins/oversized-tee",
+  "frames": 48,
+  "featured": false,
+  "badges": [
+   "new"
+  ],
+  "releasedAt": "2026-11-10",
+  "rank": 7,
+  "description": "A heavyweight, dropped-shoulder tee in a soft jersey with a clean crew neck.",
+  "details": [
+   "Heavyweight jersey",
+   "Dropped shoulders",
+   "Ribbed crew neck",
+   "Boxy body"
+  ],
+  "fit": "Oversized",
+  "fitNote": "Oversized, dropped-shoulder fit. Size down for a regular fit.",
+  "activities": [
+   "everyday"
+  ],
+  "fabric": {
+   "name": "Core Jersey",
+   "composition": "60% cotton, 40% polyester",
+   "weight": "Midweight",
+   "stretch": "2-way",
+   "feel": "Soft, breathable"
+  },
+  "care": [
+   "Machine wash cold",
+   "Tumble dry low",
+   "No fabric softener"
+  ],
+  "pairsWith": [
+   "tapered-joggers",
+   "heavyweight-hoodie",
+   "cap"
+  ]
+ },
+ {
+  "slug": "high-rise-leggings",
+  "name": "High-Rise Leggings",
+  "gender": "women",
+  "category": "leggings",
+  "type": "leggings",
+  "collection": "sculpt",
+  "price": 8800,
+  "currency": "usd",
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "colors": [
+   {
+    "slug": "black",
+    "name": "Black",
+    "hex": "#0b0b0c"
+   },
+   {
+    "slug": "charcoal",
+    "name": "Charcoal",
+    "hex": "#2b2c2f"
+   }
+  ],
+  "spin": "/spins/high-rise-leggings",
+  "frames": 48,
+  "featured": true,
+  "badges": [
+   "bestseller"
+  ],
+  "releasedAt": "2026-02-01",
+  "rank": 1,
+  "description": "Sculpting high-rise leggings in a squat-proof, second-skin knit with a no-dig waistband.",
+  "details": [
+   "High-rise waistband",
+   "Squat-proof knit",
+   "Hidden waistband pocket",
+   "25\" inseam"
+  ],
+  "fit": "Tight",
+  "fitNote": "Second-skin, compressive fit. True to size; size down for more hold.",
+  "activities": [
+   "train",
+   "yoga",
+   "everyday"
+  ],
+  "fabric": {
+   "name": "Sculpt Knit",
+   "composition": "75% nylon, 25% elastane",
+   "weight": "Midweight",
+   "stretch": "4-way",
+   "feel": "Buttery, compressive"
+  },
+  "care": [
+   "Machine wash cold",
+   "Tumble dry low",
+   "No fabric softener"
+  ],
+  "pairsWith": [
+   "sports-bra",
+   "cropped-zip-hoodie",
+   "cap"
+  ],
+  "opaque": true
+ },
+ {
+  "slug": "sports-bra",
+  "name": "Sports Bra",
+  "gender": "women",
+  "category": "sports-bras",
+  "type": "bra",
+  "collection": "sculpt",
+  "price": 5200,
+  "currency": "usd",
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "colors": [
+   {
+    "slug": "black",
+    "name": "Black",
+    "hex": "#0b0b0c"
+   },
+   {
+    "slug": "charcoal",
+    "name": "Charcoal",
+    "hex": "#2b2c2f"
+   }
+  ],
+  "spin": "/spins/sports-bra",
+  "frames": 48,
+  "featured": false,
+  "badges": [
+   "bestseller"
+  ],
+  "releasedAt": "2026-02-01",
+  "rank": 2,
+  "description": "Medium-support bra with a scoop neck, thin straps and removable cups. Made for training days.",
+  "details": [
+   "Medium support",
+   "Removable cups",
+   "Brushed elastic hem",
+   "Quick-dry knit"
+  ],
+  "fit": "Tight",
+  "fitNote": "Medium support. Choose your usual bra size; between sizes, size up.",
+  "activities": [
+   "train",
+   "yoga",
+   "run"
+  ],
+  "fabric": {
+   "name": "Sculpt Knit",
+   "composition": "75% nylon, 25% elastane",
+   "weight": "Midweight",
+   "stretch": "4-way",
+   "feel": "Buttery, compressive"
+  },
+  "care": [
+   "Hand or machine wash cold in a bag",
+   "Hang dry"
+  ],
+  "pairsWith": [
+   "high-rise-leggings",
+   "cropped-zip-hoodie",
+   "cap"
+  ],
+  "opaque": true,
+  "support": "Medium"
+ },
+ {
+  "slug": "sculpt-flare-leggings",
+  "name": "Sculpt Flare Leggings",
+  "gender": "women",
+  "category": "leggings",
+  "type": "flare",
+  "collection": "sculpt",
+  "price": 9200,
+  "currency": "usd",
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "colors": [
+   {
+    "slug": "black",
+    "name": "Black",
+    "hex": "#0b0b0c"
+   }
+  ],
+  "spin": "/spins/sculpt-flare-leggings",
+  "frames": 48,
+  "featured": false,
+  "badges": [
+   "new"
+  ],
+  "releasedAt": "2026-11-15",
+  "rank": 5,
+  "description": "High-rise flares in our sculpting knit. Studio to street without changing.",
+  "details": [
+   "High-rise waistband",
+   "Flared hem",
+   "Squat-proof knit",
+   "32\" inseam"
+  ],
+  "fit": "Tight",
+  "fitNote": "Fitted through the thigh with a flared hem. True to size.",
+  "activities": [
+   "yoga",
+   "everyday"
+  ],
+  "fabric": {
+   "name": "Sculpt Knit",
+   "composition": "75% nylon, 25% elastane",
+   "weight": "Midweight",
+   "stretch": "4-way",
+   "feel": "Buttery, compressive"
+  },
+  "care": [
+   "Machine wash cold",
+   "Tumble dry low",
+   "No fabric softener"
+  ],
+  "pairsWith": [
+   "seamless-tee",
+   "cropped-zip-hoodie",
+   "sports-bra"
+  ],
+  "opaque": true
+ },
+ {
+  "slug": "high-support-bra",
+  "name": "High Support Bra",
+  "gender": "women",
+  "category": "sports-bras",
+  "type": "bra",
+  "collection": "aero",
+  "price": 6400,
+  "currency": "usd",
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "colors": [
+   {
+    "slug": "black",
+    "name": "Black",
+    "hex": "#0b0b0c"
+   },
+   {
+    "slug": "white",
+    "name": "White",
+    "hex": "#f2f2f0"
+   }
+  ],
+  "spin": "/spins/high-support-bra",
+  "frames": 48,
+  "featured": false,
+  "badges": [
+   "new"
+  ],
+  "releasedAt": "2026-11-20",
+  "rank": 6,
+  "description": "Encapsulated support with adjustable straps and a hook-and-eye back for high-impact days.",
+  "details": [
+   "High support",
+   "Adjustable straps",
+   "Hook-and-eye back",
+   "Moulded cups"
+  ],
+  "fit": "Tight",
+  "fitNote": "High support with adjustable back closure. Size by your usual bra size.",
+  "activities": [
+   "run",
+   "train"
+  ],
+  "fabric": {
+   "name": "Sculpt Knit",
+   "composition": "75% nylon, 25% elastane",
+   "weight": "Midweight",
+   "stretch": "4-way",
+   "feel": "Buttery, compressive"
+  },
+  "care": [
+   "Hand or machine wash cold in a bag",
+   "Hang dry"
+  ],
+  "pairsWith": [
+   "aero-run-shorts-3",
+   "bike-shorts-6",
+   "run-cap"
+  ],
+  "opaque": true,
+  "support": "High"
+ },
+ {
+  "slug": "bike-shorts-6",
+  "name": "Bike Shorts 6\"",
+  "gender": "women",
+  "category": "shorts",
+  "type": "bike",
+  "collection": "sculpt",
+  "price": 5800,
+  "currency": "usd",
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "colors": [
+   {
+    "slug": "black",
+    "name": "Black",
+    "hex": "#0b0b0c"
+   },
+   {
+    "slug": "charcoal",
+    "name": "Charcoal",
+    "hex": "#2b2c2f"
+   }
+  ],
+  "spin": "/spins/bike-shorts-6",
+  "frames": 48,
+  "featured": false,
+  "badges": [],
+  "releasedAt": "2026-05-01",
+  "rank": 8,
+  "description": "High-rise 6\" bike shorts with side pockets that actually hold a phone.",
+  "details": [
+   "High-rise waistband",
+   "Side drop-in pockets",
+   "6\" inseam",
+   "Squat-proof knit"
+  ],
+  "fit": "Tight",
+  "fitNote": "Second-skin fit, 6\" inseam. True to size.",
+  "activities": [
+   "train",
+   "run",
+   "yoga"
+  ],
+  "fabric": {
+   "name": "Sculpt Knit",
+   "composition": "75% nylon, 25% elastane",
+   "weight": "Midweight",
+   "stretch": "4-way",
+   "feel": "Buttery, compressive"
+  },
+  "care": [
+   "Machine wash cold",
+   "Tumble dry low",
+   "No fabric softener"
+  ],
+  "pairsWith": [
+   "sports-bra",
+   "cropped-training-tank",
+   "crew-socks-3-pack"
+  ],
+  "opaque": true
+ },
+ {
+  "slug": "cropped-training-tank",
+  "name": "Cropped Training Tank",
+  "gender": "women",
+  "category": "tops",
+  "type": "crop",
+  "collection": "core",
+  "price": 4200,
+  "currency": "usd",
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "colors": [
+   {
+    "slug": "black",
+    "name": "Black",
+    "hex": "#0b0b0c"
+   },
+   {
+    "slug": "white",
+    "name": "White",
+    "hex": "#f2f2f0"
+   },
+   {
+    "slug": "gray",
+    "name": "Heather Gray",
+    "hex": "#8a8c8f"
+   }
+  ],
+  "spin": "/spins/cropped-training-tank",
+  "frames": 48,
+  "featured": false,
+  "badges": [],
+  "releasedAt": "2026-04-01",
+  "rank": 10,
+  "description": "A cropped racerback tank that pairs with any high-rise bottom.",
+  "details": [
+   "Racerback",
+   "Cropped length",
+   "Quick-dry knit",
+   "Bonded hem"
+  ],
+  "fit": "Slim",
+  "fitNote": "Slim, cropped fit that sits at the high waist. True to size.",
+  "activities": [
+   "train",
+   "yoga"
+  ],
+  "fabric": {
+   "name": "Aero Knit",
+   "composition": "90% polyester, 10% elastane",
+   "weight": "Ultralight",
+   "stretch": "4-way",
+   "feel": "Cool, dry"
+  },
+  "care": [
+   "Machine wash cold",
+   "Tumble dry low",
+   "No fabric softener"
+  ],
+  "pairsWith": [
+   "high-rise-leggings",
+   "bike-shorts-6",
+   "sports-bra"
+  ]
+ },
+ {
+  "slug": "fitted-long-sleeve",
+  "name": "Fitted Long Sleeve",
+  "gender": "women",
+  "category": "tops",
+  "type": "longsleeve",
+  "collection": "sculpt",
+  "price": 6200,
+  "currency": "usd",
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "colors": [
+   {
+    "slug": "black",
+    "name": "Black",
+    "hex": "#0b0b0c"
+   }
+  ],
+  "spin": "/spins/fitted-long-sleeve",
+  "frames": 48,
+  "featured": false,
+  "badges": [],
+  "releasedAt": "2026-08-01",
+  "rank": 12,
+  "description": "A second-skin long sleeve with thumbholes and a cropped length.",
+  "details": [
+   "Thumbhole cuffs",
+   "Cropped length",
+   "Buttery sculpt knit",
+   "Flatlock seams"
+  ],
+  "fit": "Tight",
+  "fitNote": "Second-skin fit with thumbholes. True to size.",
+  "activities": [
+   "yoga",
+   "train"
+  ],
+  "fabric": {
+   "name": "Sculpt Knit",
+   "composition": "75% nylon, 25% elastane",
+   "weight": "Midweight",
+   "stretch": "4-way",
+   "feel": "Buttery, compressive"
+  },
+  "care": [
+   "Machine wash cold",
+   "Tumble dry low",
+   "No fabric softener"
+  ],
+  "pairsWith": [
+   "sculpt-flare-leggings",
+   "high-rise-leggings",
+   "sports-bra"
+  ]
+ },
+ {
+  "slug": "aero-run-shorts-3",
+  "name": "Aero Run Shorts 3\"",
+  "gender": "women",
+  "category": "shorts",
+  "type": "shorts",
+  "collection": "aero",
+  "price": 5200,
+  "currency": "usd",
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "colors": [
+   {
+    "slug": "black",
+    "name": "Black",
+    "hex": "#0b0b0c"
+   }
+  ],
+  "spin": "/spins/aero-run-shorts-3",
+  "frames": 48,
+  "featured": false,
+  "badges": [
+   "new"
+  ],
+  "releasedAt": "2026-11-20",
+  "rank": 7,
+  "description": "Featherlight 3\" run shorts with a breathable brief and a back zip pocket.",
+  "details": [
+   "3\" inseam with brief",
+   "Split hem",
+   "Back zip pocket",
+   "Reflective details"
+  ],
+  "fit": "Regular",
+  "fitNote": "3\" inseam with built-in brief. True to size.",
+  "activities": [
+   "run"
+  ],
+  "fabric": {
+   "name": "Featherweight Woven",
+   "composition": "88% recycled nylon, 12% elastane",
+   "weight": "Lightweight",
+   "stretch": "4-way",
+   "feel": "Smooth, crisp"
+  },
+  "care": [
+   "Machine wash cold",
+   "Hang dry"
+  ],
+  "pairsWith": [
+   "high-support-bra",
+   "aero-run-jacket",
+   "run-cap"
+  ]
+ },
+ {
+  "slug": "cropped-zip-hoodie",
+  "name": "Cropped Zip Hoodie",
+  "gender": "women",
+  "category": "hoodies-jackets",
+  "type": "hoodie",
+  "collection": "offduty",
+  "price": 9200,
+  "currency": "usd",
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "colors": [
+   {
+    "slug": "black",
+    "name": "Black",
+    "hex": "#0b0b0c"
+   },
+   {
+    "slug": "gray",
+    "name": "Heather Gray",
+    "hex": "#8a8c8f"
+   }
+  ],
+  "spin": "/spins/cropped-zip-hoodie",
+  "frames": 48,
+  "featured": false,
+  "badges": [
+   "new"
+  ],
+  "releasedAt": "2026-11-05",
+  "rank": 4,
+  "description": "A cropped heavyweight zip hoodie that layers over a bra or tank.",
+  "details": [
+   "Heavyweight loopback",
+   "Two-way zip",
+   "Cropped length",
+   "Ribbed cuffs"
+  ],
+  "fit": "Relaxed",
+  "fitNote": "Relaxed, cropped fit. True to size.",
+  "activities": [
+   "everyday"
+  ],
+  "fabric": {
+   "name": "Heavy Loopback",
+   "composition": "80% cotton, 20% recycled polyester",
+   "weight": "Heavyweight",
+   "stretch": "Minimal",
+   "feel": "Soft, structured"
+  },
+  "care": [
+   "Machine wash cold inside out",
+   "Tumble dry low"
+  ],
+  "pairsWith": [
+   "high-rise-leggings",
+   "sports-bra",
+   "women-joggers"
+  ]
+ },
+ {
+  "slug": "women-joggers",
+  "name": "Relaxed Joggers",
+  "gender": "women",
+  "category": "pants",
+  "type": "joggers",
+  "collection": "offduty",
+  "price": 8200,
+  "currency": "usd",
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "colors": [
+   {
+    "slug": "black",
+    "name": "Black",
+    "hex": "#0b0b0c"
+   },
+   {
+    "slug": "gray",
+    "name": "Heather Gray",
+    "hex": "#8a8c8f"
+   }
+  ],
+  "spin": "/spins/women-joggers",
+  "frames": 48,
+  "featured": false,
+  "badges": [],
+  "releasedAt": "2026-03-01",
+  "rank": 11,
+  "description": "Soft, relaxed joggers with a high waistband and a cuffed ankle.",
+  "details": [
+   "High waistband",
+   "Side pockets",
+   "Cuffed ankle",
+   "Heavy loopback"
+  ],
+  "fit": "Relaxed",
+  "fitNote": "Relaxed through the leg with a cuffed ankle. True to size.",
+  "activities": [
+   "everyday"
+  ],
+  "fabric": {
+   "name": "Heavy Loopback",
+   "composition": "80% cotton, 20% recycled polyester",
+   "weight": "Heavyweight",
+   "stretch": "Minimal",
+   "feel": "Soft, structured"
+  },
+  "care": [
+   "Machine wash cold inside out",
+   "Tumble dry low"
+  ],
+  "pairsWith": [
+   "cropped-zip-hoodie",
+   "seamless-tee",
+   "beanie"
+  ]
+ },
+ {
+  "slug": "studio-wrap-jacket",
+  "name": "Studio Jacket",
+  "gender": "women",
+  "category": "hoodies-jackets",
+  "type": "jacket",
+  "collection": "sculpt",
+  "price": 11800,
+  "currency": "usd",
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "colors": [
+   {
+    "slug": "black",
+    "name": "Black",
+    "hex": "#0b0b0c"
+   }
+  ],
+  "spin": "/spins/studio-wrap-jacket",
+  "frames": 48,
+  "featured": false,
+  "badges": [],
+  "releasedAt": "2026-07-01",
+  "rank": 9,
+  "description": "A fitted full-zip jacket in our sculpting knit with thumbholes and a funnel neck.",
+  "details": [
+   "Funnel neck",
+   "Thumbhole cuffs",
+   "Zip pockets",
+   "Sculpt knit"
+  ],
+  "fit": "Slim",
+  "fitNote": "Slim, waisted fit. True to size.",
+  "activities": [
+   "yoga",
+   "everyday"
+  ],
+  "fabric": {
+   "name": "Sculpt Knit",
+   "composition": "75% nylon, 25% elastane",
+   "weight": "Midweight",
+   "stretch": "4-way",
+   "feel": "Buttery, compressive"
+  },
+  "care": [
+   "Machine wash cold",
+   "Tumble dry low",
+   "No fabric softener"
+  ],
+  "pairsWith": [
+   "sculpt-flare-leggings",
+   "sports-bra",
+   "seamless-tee"
+  ]
+ },
+ {
+  "slug": "seamless-tee",
+  "name": "Seamless Tee",
+  "gender": "women",
+  "category": "tops",
+  "type": "tee",
+  "collection": "sculpt",
+  "price": 4800,
+  "currency": "usd",
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "colors": [
+   {
+    "slug": "black",
+    "name": "Black",
+    "hex": "#0b0b0c"
+   },
+   {
+    "slug": "white",
+    "name": "White",
+    "hex": "#f2f2f0"
+   }
+  ],
+  "spin": "/spins/seamless-tee",
+  "frames": 48,
+  "featured": false,
+  "badges": [],
+  "releasedAt": "2026-06-01",
+  "rank": 13,
+  "description": "A seamless knit tee with a body-skimming fit and no chafe points.",
+  "details": [
+   "Seamless knit",
+   "Body-skimming fit",
+   "Crew neck",
+   "Breathable zones"
+  ],
+  "fit": "Slim",
+  "fitNote": "Slim, body-skimming fit. True to size.",
+  "activities": [
+   "yoga",
+   "everyday"
+  ],
+  "fabric": {
+   "name": "Sculpt Knit",
+   "composition": "75% nylon, 25% elastane",
+   "weight": "Midweight",
+   "stretch": "4-way",
+   "feel": "Buttery, compressive"
+  },
+  "care": [
+   "Machine wash cold",
+   "Tumble dry low",
+   "No fabric softener"
+  ],
+  "pairsWith": [
+   "sculpt-flare-leggings",
+   "high-rise-leggings",
+   "cropped-zip-hoodie"
+  ]
+ },
+ {
+  "slug": "cap",
+  "name": "Cap",
+  "gender": "unisex",
+  "category": "accessories",
+  "type": "cap",
+  "collection": "core",
+  "price": 3400,
+  "currency": "usd",
+  "sizes": [
+   "One Size"
+  ],
+  "colors": [
+   {
+    "slug": "black",
+    "name": "Black",
+    "hex": "#0b0b0c"
+   },
+   {
+    "slug": "white",
+    "name": "White",
+    "hex": "#f2f2f0"
+   }
+  ],
+  "spin": "/spins/cap",
+  "frames": 48,
+  "featured": false,
+  "badges": [
+   "bestseller"
+  ],
+  "releasedAt": "2026-01-01",
+  "rank": 3,
+  "description": "A structured six-panel cap with a curved brim and tonal F mark. Adjustable strap back.",
+  "details": [
+   "Six-panel structured crown",
+   "Curved brim",
+   "Adjustable back strap",
+   "Sweat-wicking band"
+  ],
+  "fit": "Adjustable",
+  "fitNote": "One size fits most with an adjustable strap.",
+  "activities": [
+   "run",
+   "everyday"
+  ],
+  "fabric": {
+   "name": "Performance Twill",
+   "composition": "100% recycled polyester",
+   "weight": "Lightweight",
+   "stretch": "None",
+   "feel": "Structured"
+  },
+  "care": [
+   "Spot clean",
+   "Air dry"
+  ],
+  "pairsWith": [
+   "performance-tee",
+   "zip-hoodie-jacket",
+   "training-shorts"
+  ],
+  "subcategory": "headwear"
+ },
+ {
+  "slug": "run-cap",
+  "name": "Run Cap",
+  "gender": "unisex",
+  "category": "accessories",
+  "type": "cap",
+  "collection": "aero",
+  "price": 3600,
+  "currency": "usd",
+  "sizes": [
+   "One Size"
+  ],
+  "colors": [
+   {
+    "slug": "black",
+    "name": "Black",
+    "hex": "#0b0b0c"
+   },
+   {
+    "slug": "white",
+    "name": "White",
+    "hex": "#f2f2f0"
+   }
+  ],
+  "spin": "/spins/run-cap",
+  "frames": 48,
+  "featured": false,
+  "badges": [
+   "new"
+  ],
+  "releasedAt": "2026-11-20",
+  "rank": 10,
+  "description": "An unstructured, perforated run cap that packs flat in any pocket.",
+  "details": [
+   "Laser-perforated panels",
+   "Packable unstructured crown",
+   "Bungee adjuster",
+   "Sweat-wicking band"
+  ],
+  "fit": "Adjustable",
+  "fitNote": "Unstructured, one size with a bungee adjuster.",
+  "activities": [
+   "run"
+  ],
+  "fabric": {
+   "name": "Aero Knit",
+   "composition": "90% polyester, 10% elastane",
+   "weight": "Ultralight",
+   "stretch": "4-way",
+   "feel": "Cool, dry"
+  },
+  "care": [
+   "Hand wash cold",
+   "Air dry"
+  ],
+  "pairsWith": [
+   "aero-run-tee",
+   "aero-run-shorts-5",
+   "aero-run-jacket"
+  ],
+  "subcategory": "headwear"
+ },
+ {
+  "slug": "beanie",
+  "name": "Rib Beanie",
+  "gender": "unisex",
+  "category": "accessories",
+  "type": "beanie",
+  "collection": "offduty",
+  "price": 3200,
+  "currency": "usd",
+  "sizes": [
+   "One Size"
+  ],
+  "colors": [
+   {
+    "slug": "black",
+    "name": "Black",
+    "hex": "#0b0b0c"
+   },
+   {
+    "slug": "gray",
+    "name": "Heather Gray",
+    "hex": "#8a8c8f"
+   }
+  ],
+  "spin": "/spins/beanie",
+  "frames": 48,
+  "featured": false,
+  "badges": [],
+  "releasedAt": "2026-10-01",
+  "rank": 15,
+  "description": "A dense rib-knit beanie with a fold-over cuff.",
+  "details": [
+   "Rib knit",
+   "Fold-over cuff",
+   "Soft hand-feel",
+   "One size"
+  ],
+  "fit": "Regular",
+  "fitNote": "One size, fold-over cuff.",
+  "activities": [
+   "everyday",
+   "run"
+  ],
+  "fabric": {
+   "name": "Cushion Knit",
+   "composition": "78% cotton, 20% nylon, 2% elastane",
+   "weight": "Midweight",
+   "stretch": "2-way",
+   "feel": "Cushioned"
+  },
+  "care": [
+   "Hand wash cold",
+   "Dry flat"
+  ],
+  "pairsWith": [
+   "heavyweight-hoodie",
+   "tapered-joggers",
+   "oversized-tee"
+  ],
+  "subcategory": "headwear"
+ },
+ {
+  "slug": "gym-duffle",
+  "name": "Gym Duffle",
+  "gender": "unisex",
+  "category": "accessories",
+  "type": "duffle",
+  "collection": "core",
+  "price": 11000,
+  "currency": "usd",
+  "sizes": [
+   "One Size"
+  ],
+  "colors": [
+   {
+    "slug": "black",
+    "name": "Black",
+    "hex": "#0b0b0c"
+   }
+  ],
+  "spin": "/spins/gym-duffle",
+  "frames": 48,
+  "featured": false,
+  "badges": [],
+  "releasedAt": "2026-04-01",
+  "rank": 16,
+  "description": "A 40L duffle with a ventilated shoe compartment and a wet pocket.",
+  "details": [
+   "40L capacity",
+   "Vented shoe compartment",
+   "Waterproof wet pocket",
+   "Padded shoulder strap"
+  ],
+  "fit": "Regular",
+  "fitNote": "40L capacity. Fits carry-on limits.",
+  "activities": [
+   "train",
+   "everyday"
+  ],
+  "fabric": {
+   "name": "Ripstop Shell",
+   "composition": "100% recycled nylon, water-repellent finish",
+   "weight": "Midweight",
+   "stretch": "None",
+   "feel": "Crisp, durable"
+  },
+  "care": [
+   "Spot clean",
+   "Air dry"
+  ],
+  "pairsWith": [
+   "zip-hoodie-jacket",
+   "tech-training-pants",
+   "crew-socks-3-pack"
+  ],
+  "subcategory": "bags"
+ },
+ {
+  "slug": "training-backpack",
+  "name": "Training Backpack",
+  "gender": "unisex",
+  "category": "accessories",
+  "type": "backpack",
+  "collection": "core",
+  "price": 12000,
+  "currency": "usd",
+  "sizes": [
+   "One Size"
+  ],
+  "colors": [
+   {
+    "slug": "black",
+    "name": "Black",
+    "hex": "#0b0b0c"
+   }
+  ],
+  "spin": "/spins/training-backpack",
+  "frames": 48,
+  "featured": false,
+  "badges": [
+   "new"
+  ],
+  "releasedAt": "2026-11-01",
+  "rank": 12,
+  "description": "A 26L backpack with a padded laptop sleeve and a separate shoe pocket.",
+  "details": [
+   "26L capacity",
+   "16\" laptop sleeve",
+   "Separate shoe pocket",
+   "Water-repellent shell"
+  ],
+  "fit": "Regular",
+  "fitNote": "26L capacity with a 16\" laptop sleeve.",
+  "activities": [
+   "train",
+   "everyday"
+  ],
+  "fabric": {
+   "name": "Ripstop Shell",
+   "composition": "100% recycled nylon, water-repellent finish",
+   "weight": "Midweight",
+   "stretch": "None",
+   "feel": "Crisp, durable"
+  },
+  "care": [
+   "Spot clean",
+   "Air dry"
+  ],
+  "pairsWith": [
+   "zip-hoodie-jacket",
+   "tech-training-pants",
+   "cap"
+  ],
+  "subcategory": "bags"
+ },
+ {
+  "slug": "crew-socks-3-pack",
+  "name": "Crew Socks 3-Pack",
+  "gender": "unisex",
+  "category": "accessories",
+  "type": "socks",
+  "collection": "core",
+  "price": 2400,
+  "currency": "usd",
+  "sizes": [
+   "S/M",
+   "L/XL"
+  ],
+  "colors": [
+   {
+    "slug": "black",
+    "name": "Black",
+    "hex": "#0b0b0c"
+   },
+   {
+    "slug": "white",
+    "name": "White",
+    "hex": "#f2f2f0"
+   }
+  ],
+  "spin": "/spins/crew-socks-3-pack",
+  "frames": 48,
+  "featured": false,
+  "badges": [
+   "bestseller"
+  ],
+  "releasedAt": "2026-01-01",
+  "rank": 5,
+  "description": "Cushioned crew socks with arch support. Three pairs.",
+  "details": [
+   "Cushioned footbed",
+   "Arch compression",
+   "Ribbed cuff",
+   "3 pairs"
+  ],
+  "fit": "Regular",
+  "fitNote": "Sized by shoe size.",
+  "activities": [
+   "train",
+   "run",
+   "everyday"
+  ],
+  "fabric": {
+   "name": "Cushion Knit",
+   "composition": "78% cotton, 20% nylon, 2% elastane",
+   "weight": "Midweight",
+   "stretch": "2-way",
+   "feel": "Cushioned"
+  },
+  "care": [
+   "Machine wash warm",
+   "Tumble dry low"
+  ],
+  "pairsWith": [
+   "training-shorts",
+   "bike-shorts-6",
+   "aero-run-shorts-5"
+  ],
+  "subcategory": "socks"
+ }
 ]

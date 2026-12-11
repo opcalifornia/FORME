@@ -45,6 +45,25 @@ public/spins/<product-slug>/001.webp … 048.webp
 - Cart: React context + localStorage.
 - `POST /api/checkout`: re-prices every line from the catalog server-side, creates a Stripe Checkout Session, returns its URL. `/success` (verifies the session, clears the bag) and `/cancel`.
 
+## Site map
+
+| Area | Routes |
+| --- | --- |
+| Home | `/` |
+| New & Featured | `/new`, `/new-arrivals`, `/bestsellers` |
+| Men / Women | `/men`, `/women` (landing) · `/men/all`, `/men/tops`, `/women/leggings` … (listing) |
+| Accessories | `/accessories`, `/accessories/headwear` · `bags` · `socks` |
+| Collections | `/collections`, `/collections/core` · `aero` · `sculpt` · `offduty` |
+| Shop all & search | `/shop`, `/search?q=` |
+| Product | `/product/<slug>` (`?color=` deep-links a colorway) |
+| Bag & saved | `/bag`, `/wishlist`, `/success`, `/cancel` |
+| Help | `/help`, `/help/order-status`, `/help/shipping`, `/help/returns`, `/help/size-guide`, `/help/faq`, `/contact`, `/about` |
+
+Navigation (mega menu, mobile drill-down, footer) is generated from `src/lib/nav.ts`; the catalog taxonomy,
+collections and sort orders live in `src/lib/products.ts`. Listing pages share one component
+(`src/components/plp/ProductListing.tsx`): multi-select filters with live counts, sort, removable chips,
+mobile Filter & Sort drawer, all mirrored in the URL and server-rendered.
+
 ## Shopper features
 
 Patterns drawn from premium athletic retailers (Lululemon, Gymshark, Alo, Vuori and others), all built in, with no third-party services:
@@ -68,4 +87,7 @@ Patterns drawn from premium athletic retailers (Lululemon, Gymshark, Alo, Vuori 
 | Men/Women lifestyle photos | `src/components/home/LifestyleSplit.tsx` |
 | Size charts (measurements) | `src/lib/sizing.ts` |
 | Shipping rates / free threshold / return window | `src/lib/products.ts` (`SHIPPING`, `FREE_SHIPPING_THRESHOLD`, `RETURN_DAYS`) |
-| Fabric names, fit notes, care, pairings | `src/data/products.json` |
+| Catalog: names, prices, fabric, fit notes, care, pairings | `src/data/products.json` |
+| Merchandising: `badges` (Just In / Bestseller), `rank`, `releasedAt`, `featured` | `src/data/products.json` |
+| Product photos (front/back per colorway) | `public/products/<slug>/<color>-front.webp`, `-back.webp` (`npm run frames` regenerates placeholders) |
+| Policy copy: dispatch cut-off, Canada duties, socks final sale, refund timing | `src/app/help/*` (confirm before launch) |

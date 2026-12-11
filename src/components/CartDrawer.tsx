@@ -1,35 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
 import { lineKey, useCart } from "@/lib/cart";
-import { FREE_SHIPPING_THRESHOLD, formatPrice, getProduct } from "@/lib/products";
+import { useCheckout } from "@/lib/useCheckout";
+import { FREE_SHIPPING_THRESHOLD, formatPrice, getProduct, productImage } from "@/lib/products";
 import { Dialog } from "./Dialog";
 import { CloseIcon } from "./Icons";
 
 export function CartDrawer() {
   const cart = useCart();
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const { checkout, busy, error } = useCheckout();
   const close = () => cart.setOpen(false);
-
-  async function checkout() {
-    setBusy(true);
-    setError(null);
-    try {
-      const res = await fetch("/api/checkout", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ lines: cart.lines }),
-      });
-      const data = await res.json();
-      if (!res.ok || !data.url) throw new Error(data.error || "Checkout is unavailable right now.");
-      window.location.assign(data.url);
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "Checkout failed.");
-      setBusy(false);
-    }
-  }
 
   return (
     <Dialog open={cart.open} onClose={close} label="Shopping bag" side="right">
@@ -58,7 +39,7 @@ export function CartDrawer() {
                   <li key={k} className="flex gap-4 py-5">
                     <div className="concrete h-24 w-20 shrink-0 overflow-hidden rounded-md">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={p.images[0]} alt="" className="h-full w-full object-contain p-1" loading="lazy" />
+                      <img src={productImage(p, p.colors.find((c) => c.name === l.color)?.slug)} alt="" className="h-full w-full object-contain p-1" loading="lazy" />
                     </div>
                     <div className="flex min-w-0 flex-1 flex-col">
                       <div className="flex justify-between gap-3 text-sm">
@@ -91,6 +72,7 @@ export function CartDrawer() {
               <button type="button" onClick={checkout} disabled={busy} className="pill mt-5 w-full disabled:opacity-60">
                 {busy ? "Redirecting…" : "Checkout"}
               </button>
+              <Link href="/bag" onClick={close} className="pill pill-ghost mt-2 w-full">View bag</Link>
             </div>
           </>
         )}
@@ -99,7 +81,7 @@ export function CartDrawer() {
   );
 }
 
-function ShippingProgress({ subtotal }: { subtotal: number }) {
+export function ShippingProgress({ subtotal }: { subtotal: number }) {
   const left = FREE_SHIPPING_THRESHOLD - subtotal;
   const pct = Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100);
   return (

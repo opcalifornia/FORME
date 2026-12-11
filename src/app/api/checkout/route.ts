@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
-import { FREE_SHIPPING_THRESHOLD, SHIPPING, getProduct } from "@/lib/products";
+import { FREE_SHIPPING_THRESHOLD, SHIPPING, getProduct, productImage } from "@/lib/products";
 import { site } from "@/lib/site";
 
 type Line = { slug: string; size: string; color: string; qty: number };
@@ -35,7 +35,7 @@ export async function POST(req: Request) {
         product_data: {
           name: p.name,
           description: `${l.color} / ${l.size}`,
-          images: [new URL(p.images[0], site.url).toString()].filter((u) => u.startsWith("https://")),
+          images: [new URL(productImage(p, p.colors.find((c) => c.name === l.color)?.slug), site.url).toString()].filter((u) => u.startsWith("https://")),
           metadata: { slug: p.slug, size: l.size, color: l.color },
         },
       },

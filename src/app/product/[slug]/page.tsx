@@ -1,13 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ProductCard } from "@/components/ProductCard";
+import { ProductCarousel } from "@/components/ProductCarousel";
 import { CompleteTheLook } from "@/components/product/CompleteTheLook";
 import { FabricSpecs } from "@/components/product/FabricSpecs";
-import { ProductBuy } from "@/components/product/ProductBuy";
+import { ProductExperience } from "@/components/product/ProductExperience";
 import { RecentlyViewed } from "@/components/product/RecentlyViewed";
-import { SpinViewer } from "@/components/spin/SpinViewer";
-import { FREE_SHIPPING_THRESHOLD, RETURN_DAYS, formatPrice, getProduct, products } from "@/lib/products";
+import {
+  FREE_SHIPPING_THRESHOLD,
+  RETURN_DAYS,
+  badgeLabel,
+  categoryLabel,
+  formatPrice,
+  getCollection,
+  getProduct,
+  inGender,
+  productImage,
+  products,
+  sorts,
+} from "@/lib/products";
 import { site } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -22,22 +33,45 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: p.name,
     description: p.description,
     alternates: { canonical: `/product/${p.slug}` },
-    openGraph: { title: `${p.name} | FORME`, description: p.description, images: [{ url: p.images[0] }] },
+    openGraph: { title: `${p.name} | FORME`, description: p.description, images: [{ url: productImage(p) }] },
   };
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
   const p = getProduct((await params).slug);
   if (!p) notFound();
-  const related = products.filter((x) => x.slug !== p.slug && !p.pairsWith.includes(x.slug)).slice(0, 4);
+  const collection = getCollection(p.collection)!;
+  const g = p.gender === "unisex" ? null : p.gender;
+  const genderName = g === "men" ? "Men" : g === "women" ? "Women" : null;
+
+  // Breadcrumb follows the shopper's mental model: Gender › Category (or Accessories › Type).
+  const crumbs =
+    p.category === "accessories"
+      ? [{ label: "Accessories", href: "/accessories" }]
+      : [
+          { label: genderName!, href: `/${g}` },
+          { label: categoryLabel[p.category], href: `/${g}/${p.category}` },
+        ];
+
+  // "You might also like": same category & audience first, then same collection.
+  const audience = (x: typeof p) => (g ? inGender(x, g) : true);
+  const related = [
+    ...products.filter((x) => x.slug !== p.slug && x.category === p.category && audience(x)),
+    ...products.filter((x) => x.slug !== p.slug && x.collection === p.collection && x.category !== p.category && audience(x)),
+  ]
+    .filter((x) => !p.pairsWith.includes(x.slug))
+    .sort(sorts.bestselling.fn)
+    .slice(0, 10);
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
     name: p.name,
     description: p.description,
-    image: p.images.map((i) => new URL(i, site.url).toString()),
+    image: p.colors.map((c) => new URL(productImage(p, c.slug), site.url).toString()),
     brand: { "@type": "Brand", name: "FORME" },
+    category: categoryLabel[p.category],
+    color: p.colors.map((c) => c.name).join(", "),
     offers: {
       "@type": "Offer",
       priceCurrency: p.currency.toUpperCase(),
@@ -46,78 +80,76 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       url: new URL(`/product/${p.slug}`, site.url).toString(),
     },
   };
+  const breadcrumbLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [{ label: "Home", href: "/" }, ...crumbs, { label: p.name, href: `/product/${p.slug}` }].map((c, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: c.label,
+      item: new URL(c.href, site.url).toString(),
+    })),
+  };
+
+  const header = (
+    <>
+      <nav aria-label="Breadcrumb" className="text-xs text-ash">
+        <ol className="flex flex-wrap gap-1.5">
+          <li><Link href="/" className="hover:text-white">Home</Link></li>
+          {crumbs.map((c) => (
+            <li key={c.href} className="flex gap-1.5">
+              <span aria-hidden>/</span>
+              <Link href={c.href} className="hover:text-white">{c.label}</Link>
+            </li>
+          ))}
+        </ol>
+      </nav>
+      {p.badges[0] && <p className="eyebrow mt-6 text-chrome/80">{badgeLabel[p.badges[0]]}</p>}
+      <h1 className="display mt-3 text-3xl leading-tight sm:text-4xl">{p.name}</h1>
+      <p className="mt-2 text-sm text-ash">
+        {genderName ? `${genderName}’s ${categoryLabel[p.category]}` : categoryLabel[p.category]} ·{" "}
+        <Link href={`/collections/${collection.slug}`} className="underline-offset-4 hover:text-white hover:underline">{collection.name}</Link>
+      </p>
+      <p className="mt-4 text-lg text-silver">{formatPrice(p.price)}</p>
+      <p className="mt-6 max-w-prose text-sm leading-relaxed text-ash">{p.description}</p>
+    </>
+  );
+
+  const acc = (title: string, body: React.ReactNode, open = false) => (
+    <details className="group border-t border-white/10 py-5" open={open}>
+      <summary className="eyebrow flex cursor-pointer list-none items-center justify-between text-chrome">
+        {title} <span className="transition-transform group-open:rotate-45" aria-hidden>+</span>
+      </summary>
+      <div className="mt-4 text-sm text-ash">{body}</div>
+    </details>
+  );
+
+  const details = (
+    <>
+      <FabricSpecs product={p} />
+      <div className="mt-10 border-b border-white/10">
+        {acc("Details", <ul className="space-y-2">{p.details.map((d) => <li key={d}>— {d}</li>)}</ul>, true)}
+        {acc("Care", <ul className="space-y-2">{p.care.map((c) => <li key={c}>— {c}</li>)}</ul>)}
+        {acc(
+          "Shipping & returns",
+          <p>
+            Free standard shipping on orders over {formatPrice(FREE_SHIPPING_THRESHOLD)}. Free returns within {RETURN_DAYS} days on unworn items with tags attached.{" "}
+            <Link href="/help/returns" className="text-chrome underline underline-offset-4">Returns policy</Link>
+          </p>,
+        )}
+      </div>
+    </>
+  );
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <div className="mx-auto grid max-w-7xl gap-6 px-5 pt-24 lg:grid-cols-[1.2fr_1fr] lg:gap-16 lg:px-8 lg:pt-28">
-        <div className="relative lg:sticky lg:top-20 lg:self-start">
-          <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_45%_at_50%_45%,rgba(255,255,255,0.08),transparent_70%)]" />
-          <div className="relative mx-auto w-[min(100%,560px)]">
-            <SpinViewer folder={p.spin} frames={p.frames} alt={p.name} mode="drag" priority />
-          </div>
-          <p className="eyebrow -mt-6 text-center text-[0.55rem]" aria-hidden>
-            Drag to rotate
-          </p>
-        </div>
-
-        <div className="pb-10 lg:pt-10">
-          <nav aria-label="Breadcrumb" className="text-xs text-ash">
-            <Link href="/shop" className="hover:text-white">Shop</Link>
-            <span aria-hidden> / </span>
-            <Link href={`/shop?category=${p.category}`} className="capitalize hover:text-white">{p.category}</Link>
-          </nav>
-          <h1 className="display mt-4 text-3xl leading-tight sm:text-4xl">{p.name}</h1>
-          <p className="mt-3 text-lg text-silver">{formatPrice(p.price)}</p>
-          <p className="mt-6 max-w-prose text-sm leading-relaxed text-ash">{p.description}</p>
-
-          <div className="mt-10">
-            <ProductBuy product={p} />
-          </div>
-
-          <FabricSpecs product={p} />
-
-          <details className="group mt-10 border-t border-white/10 py-5" open>
-            <summary className="eyebrow flex cursor-pointer list-none items-center justify-between text-chrome">
-              Details <span className="transition-transform group-open:rotate-45" aria-hidden>+</span>
-            </summary>
-            <ul className="mt-4 space-y-2 text-sm text-ash">
-              {p.details.map((d) => (
-                <li key={d}>— {d}</li>
-              ))}
-            </ul>
-          </details>
-          <details className="group border-t border-white/10 py-5">
-            <summary className="eyebrow flex cursor-pointer list-none items-center justify-between text-chrome">
-              Care <span className="transition-transform group-open:rotate-45" aria-hidden>+</span>
-            </summary>
-            <ul className="mt-4 space-y-2 text-sm text-ash">
-              {p.care.map((c) => (
-                <li key={c}>— {c}</li>
-              ))}
-            </ul>
-          </details>
-          <details className="group border-y border-white/10 py-5">
-            <summary className="eyebrow flex cursor-pointer list-none items-center justify-between text-chrome">
-              Shipping & returns <span className="transition-transform group-open:rotate-45" aria-hidden>+</span>
-            </summary>
-            <p className="mt-4 text-sm text-ash">
-              Free standard shipping on orders over {formatPrice(FREE_SHIPPING_THRESHOLD)}. Free returns within {RETURN_DAYS} days on unworn items with tags attached.
-            </p>
-          </details>
-        </div>
-      </div>
-
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
+      <ProductExperience product={p} header={header} details={details} />
       <CompleteTheLook product={p} />
+      <ProductCarousel id="related-h" title="You might also like" products={related} />
       <RecentlyViewed current={p.slug} />
-      <section aria-labelledby="related-h" className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
-        <h2 id="related-h" className="eyebrow px-1">You may also like</h2>
-        <div className="mt-6 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 lg:grid-cols-4">
-          {related.map((r) => (
-            <ProductCard key={r.slug} product={r} />
-          ))}
-        </div>
-      </section>
+      <div className="h-16" />
     </>
   );
 }

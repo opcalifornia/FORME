@@ -70,9 +70,9 @@ export const charts: Record<Chart["id"], Chart> = {
 };
 
 export function chartFor(p: Product): Chart | null {
-  if (p.sizes.length <= 1) return null;
+  if (p.sizes.length <= 1 || p.category === "accessories") return null;
   const women = p.gender === "women";
-  const bottoms = p.category === "bottoms";
+  const bottoms = ["shorts", "pants", "leggings"].includes(p.category);
   return charts[`${women ? "women" : "men"}-${bottoms ? "bottoms" : "tops"}`];
 }
 
