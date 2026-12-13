@@ -20,7 +20,7 @@ export default function FAQ() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <h1 className="display metal text-3xl sm:text-5xl">FAQ</h1>
-      <div className="mt-8 max-w-2xl divide-y divide-white/10 border-y border-white/10">
+      <div className="mt-8 max-w-2xl divide-y divide-black/10 border-y border-black/10">
         {faqs.map((f) => (
           <details key={f.q} className="group py-5">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm text-chrome">

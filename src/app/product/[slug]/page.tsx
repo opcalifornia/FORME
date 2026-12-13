@@ -95,11 +95,11 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     <>
       <nav aria-label="Breadcrumb" className="text-xs text-ash">
         <ol className="flex flex-wrap gap-1.5">
-          <li><Link href="/" className="hover:text-white">Home</Link></li>
+          <li><Link href="/" className="hover:text-chrome">Home</Link></li>
           {crumbs.map((c) => (
             <li key={c.href} className="flex gap-1.5">
               <span aria-hidden>/</span>
-              <Link href={c.href} className="hover:text-white">{c.label}</Link>
+              <Link href={c.href} className="hover:text-chrome">{c.label}</Link>
             </li>
           ))}
         </ol>
@@ -108,7 +108,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       <h1 className="display mt-3 text-3xl leading-tight sm:text-4xl">{p.name}</h1>
       <p className="mt-2 text-sm text-ash">
         {genderName ? `${genderName}’s ${categoryLabel[p.category]}` : categoryLabel[p.category]} ·{" "}
-        <Link href={`/collections/${collection.slug}`} className="underline-offset-4 hover:text-white hover:underline">{collection.name}</Link>
+        <Link href={`/collections/${collection.slug}`} className="underline-offset-4 hover:text-chrome hover:underline">{collection.name}</Link>
       </p>
       <p className="mt-4 text-lg text-silver">{formatPrice(p.price)}</p>
       <p className="mt-6 max-w-prose text-sm leading-relaxed text-ash">{p.description}</p>
@@ -116,7 +116,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   );
 
   const acc = (title: string, body: React.ReactNode, open = false) => (
-    <details className="group border-t border-white/10 py-5" open={open}>
+    <details className="group border-t border-black/10 py-5" open={open}>
       <summary className="eyebrow flex cursor-pointer list-none items-center justify-between text-chrome">
         {title} <span className="transition-transform group-open:rotate-45" aria-hidden>+</span>
       </summary>
@@ -127,7 +127,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const details = (
     <>
       <FabricSpecs product={p} />
-      <div className="mt-10 border-b border-white/10">
+      <div className="mt-10 border-b border-black/10">
         {acc("Details", <ul className="space-y-2">{p.details.map((d) => <li key={d}>— {d}</li>)}</ul>, true)}
         {acc("Care", <ul className="space-y-2">{p.care.map((c) => <li key={c}>— {c}</li>)}</ul>)}
         {acc(

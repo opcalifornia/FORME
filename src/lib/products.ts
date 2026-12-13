@@ -127,7 +127,7 @@ export const formatPrice = (cents: number, currency = "usd") =>
   new Intl.NumberFormat("en-US", { style: "currency", currency, minimumFractionDigits: 0 }).format(cents / 100);
 
 /** Store policy, shared by announcement bar, bag and PDP. */
-export const FREE_SHIPPING_THRESHOLD = 10000; // cents
+export const FREE_SHIPPING_THRESHOLD = 7500; // cents ($75, per the homepage design)
 export const RETURN_DAYS = 30;
 /** PLACEHOLDER shipping rates (cents): set these to your real carrier pricing. */
 export const SHIPPING = { standard: 800, express: 2000 };

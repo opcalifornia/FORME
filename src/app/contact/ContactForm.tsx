@@ -8,7 +8,7 @@ import { useState } from "react";
  */
 export function ContactForm({ to }: { to: string | undefined }) {
   const [sent, setSent] = useState(false);
-  const field = "mt-2 w-full rounded-lg bg-white/[0.04] px-4 py-3 text-sm text-chrome ring-1 ring-inset ring-white/10 placeholder:text-white/25 focus:outline-none focus:ring-white/40";
+  const field = "mt-2 w-full rounded-lg bg-black/[0.04] px-4 py-3 text-sm text-chrome ring-1 ring-inset ring-black/10 placeholder:text-black/25 focus:outline-none focus:ring-black/40";
   return (
     <form
       className="space-y-5"

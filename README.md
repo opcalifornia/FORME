@@ -1,6 +1,6 @@
 # FORME: Athletic Apparel
 
-**MOVE BETTER. LIVE MORE.** Mobile-first storefront: Next.js (App Router) · TypeScript · Tailwind v4 · GSAP ScrollTrigger · Stripe Checkout · Vercel-ready.
+**MOVE BETTER. LIVE MORE.** Mobile-first storefront in a warm, light lifestyle look (per the FORME homepage design): Next.js (App Router) · TypeScript · Tailwind v4 · GSAP ScrollTrigger · Stripe Checkout · Vercel-ready.
 
 ## Run
 
@@ -90,7 +90,9 @@ Patterns drawn from premium athletic retailers (Lululemon, Gymshark, Alo, Vuori 
 | Logo | `brand/` → `npm run logo` |
 | Spin frames | `public/spins/<slug>/` |
 | Fabric macro shots | `public/images/detail-mesh.webp`, `detail-knit.webp` |
-| Men/Women lifestyle photos | `src/components/home/LifestyleSplit.tsx` |
+| Homepage lifestyle photos (hero, 4 category tiles, banner, community strip) | `public/images/lifestyle/*.webp`: currently cut from the homepage design mockup (low resolution, text painted out); replace with full-size originals, same names |
+| Newsletter destination | `NEWSLETTER_WEBHOOK_URL` (any endpoint taking JSON `{ email }`; until set, the form says signups open soon) |
+| Social links in the footer | `NEXT_PUBLIC_INSTAGRAM_URL`, `…_TIKTOK_URL`, `…_YOUTUBE_URL`, `…_PINTEREST_URL` (icons show only when set) |
 | Size charts (measurements) | `src/lib/sizing.ts` |
 | Shipping rates / free threshold / return window | `src/lib/products.ts` (`SHIPPING`, `FREE_SHIPPING_THRESHOLD`, `RETURN_DAYS`) |
 | Catalog: names, prices, fabric, fit notes, care, pairings | `src/data/products.json` |

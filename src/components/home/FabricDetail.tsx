@@ -73,7 +73,7 @@ export function FabricDetail() {
         <div className="mt-10 grid gap-12 sm:grid-cols-3">
           {steps.map((s) => (
             <div key={s.k}>
-              <div className="relative aspect-square overflow-hidden rounded-xl">
+              <div className="relative aspect-square overflow-hidden rounded-sm">
                 <Image src={s.image} alt="" fill sizes="(min-width:640px) 33vw, 100vw" className="object-cover" />
               </div>
               <h3 className="display mt-5 text-lg">{s.title}</h3>
@@ -120,7 +120,7 @@ export function FabricDetail() {
           ))}
         </div>
 
-        <div aria-hidden className="absolute bottom-8 left-1/2 h-px w-32 -translate-x-1/2 bg-white/10">
+        <div aria-hidden className="absolute bottom-8 left-1/2 h-px w-32 -translate-x-1/2 bg-black/10">
           <div data-progress className="h-full origin-left scale-x-0 bg-silver" />
         </div>
       </div>

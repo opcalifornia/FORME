@@ -31,7 +31,7 @@ export default async function CollectionPage({ params, searchParams }: { params:
             <ul className="mt-8 flex flex-wrap gap-2 text-xs">
               {others.map((o) => (
                 <li key={o.slug}>
-                  <Link href={`/collections/${o.slug}`} className="block rounded-full px-4 py-2 uppercase tracking-[0.14em] text-chrome/70 ring-1 ring-inset ring-white/15 hover:text-white">{o.name}</Link>
+                  <Link href={`/collections/${o.slug}`} className="block rounded-full px-4 py-2 uppercase tracking-[0.14em] text-chrome/70 ring-1 ring-inset ring-black/15 hover:text-chrome">{o.name}</Link>
                 </li>
               ))}
             </ul>

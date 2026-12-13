@@ -22,11 +22,11 @@ export function ProductCarousel({ title, eyebrow, products, href, id }: { title:
           <h2 id={id} className="display metal mt-3 text-2xl sm:text-4xl">{title}</h2>
         </div>
         <div className="flex shrink-0 items-center gap-2">
-          {href && <Link href={href} className="mr-2 text-xs uppercase tracking-[0.16em] text-chrome/80 underline-offset-4 hover:text-white hover:underline">Shop all</Link>}
-          <button type="button" onClick={() => page(-1)} aria-label={`Previous ${title}`} className="hidden h-10 w-10 place-items-center rounded-full ring-1 ring-inset ring-white/15 hover:ring-white/40 sm:grid">
+          {href && <Link href={href} className="mr-2 text-xs uppercase tracking-[0.16em] text-chrome/80 underline-offset-4 hover:text-chrome hover:underline">Shop all</Link>}
+          <button type="button" onClick={() => page(-1)} aria-label={`Previous ${title}`} className="hidden h-10 w-10 place-items-center rounded-full ring-1 ring-inset ring-black/15 hover:ring-black/40 sm:grid">
             <ArrowIcon className="rotate-180" width={16} height={16} />
           </button>
-          <button type="button" onClick={() => page(1)} aria-label={`Next ${title}`} className="hidden h-10 w-10 place-items-center rounded-full ring-1 ring-inset ring-white/15 hover:ring-white/40 sm:grid">
+          <button type="button" onClick={() => page(1)} aria-label={`Next ${title}`} className="hidden h-10 w-10 place-items-center rounded-full ring-1 ring-inset ring-black/15 hover:ring-black/40 sm:grid">
             <ArrowIcon width={16} height={16} />
           </button>
         </div>

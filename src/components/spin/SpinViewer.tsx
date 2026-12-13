@@ -257,7 +257,7 @@ export function SpinViewer({
         ref={wrapRef}
         {...dragProps}
         className={`relative aspect-square w-full ${
-          mode === "drag" ? "cursor-grab touch-pan-y active:cursor-grabbing focus-visible:outline focus-visible:outline-1 focus-visible:outline-white/40" : ""
+          mode === "drag" ? "cursor-grab touch-pan-y active:cursor-grabbing focus-visible:outline focus-visible:outline-1 focus-visible:outline-black/40" : ""
         }`}
       >
         {/* Poster: paints instantly (server-rendered), is the LCP element, and is the reduced-motion fallback. */}

@@ -12,7 +12,7 @@ import { AnnouncementBar } from "./AnnouncementBar";
 import { Dialog } from "./Dialog";
 import { ArrowIcon, BagIcon, CloseIcon, HeartIcon, MenuIcon, SearchIcon } from "./Icons";
 
-const iconBtn = "grid h-10 w-10 place-items-center rounded-full text-chrome/80 transition-colors hover:bg-white/5 hover:text-white";
+const iconBtn = "grid h-10 w-10 place-items-center rounded-full text-chrome/80 transition-colors hover:bg-black/5 hover:text-chrome";
 
 export function Header({ mark }: { mark: ReactNode }) {
   const [menu, setMenu] = useState(false);
@@ -72,7 +72,7 @@ export function Header({ mark }: { mark: ReactNode }) {
         onMouseLeave={() => openMega(null, 160)}
         className={`fixed inset-x-0 top-0 z-40 transition-[transform,background-color] duration-300 ${
           scrolled ? "-translate-y-8" : "translate-y-0"
-        } ${solid ? "bg-ink/85 backdrop-blur-md" : "bg-transparent"}`}
+        } ${solid ? "bg-ink/95 shadow-[0_1px_0_rgba(0,0,0,0.06)] backdrop-blur-md" : "bg-gradient-to-b from-ink/95 via-ink/75 to-ink/0 max-md:bg-ink/95"}`}
       >
         <AnnouncementBar />
         <nav aria-label="Primary" className="mx-auto grid h-14 max-w-7xl grid-cols-[1fr_auto_1fr] items-center px-3 sm:px-6">
@@ -86,18 +86,23 @@ export function Header({ mark }: { mark: ReactNode }) {
               <li
                 key={n.key}
                 className="static flex"
-                onMouseEnter={() => openMega(n.key)}
-                onFocus={() => openMega(n.key, 0)}
+                onMouseEnter={() => openMega(n.columns.length ? n.key : null)}
+                onFocus={() => openMega(n.columns.length ? n.key : null, 0)}
               >
                 <Link
                   href={n.href}
-                  className={`flex items-center px-4 text-[0.68rem] uppercase tracking-[0.2em] transition-colors ${
-                    mega === n.key || pathname.startsWith(n.href) ? "text-white" : "text-chrome/70 hover:text-white"
+                  className={`flex items-center gap-1 px-3.5 font-[family-name:var(--font-display)] text-[0.8rem] font-medium transition-colors ${
+                    mega === n.key || pathname.startsWith(n.href) ? "text-chrome" : "text-chrome/80 hover:text-chrome"
                   }`}
                 >
-                  <span className={`border-b py-1 ${mega === n.key ? "border-white/70" : "border-transparent"}`}>{n.label}</span>
+                  <span className={`border-b py-1 ${mega === n.key ? "border-black/60" : "border-transparent"}`}>{n.label}</span>
+                  {n.columns.length > 0 && (
+                    <svg aria-hidden width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" className={`transition-transform ${mega === n.key ? "rotate-180" : ""}`}>
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  )}
                 </Link>
-                <MegaPanel section={n} open={mega === n.key} />
+                {n.columns.length > 0 && <MegaPanel section={n} open={mega === n.key} />}
               </li>
             ))}
           </ul>
@@ -155,20 +160,26 @@ export function Header({ mark }: { mark: ReactNode }) {
               <ul className="mt-4 space-y-1">
                 {NAV.map((n) => (
                   <li key={n.key}>
-                    <button type="button" onClick={() => setLevel(n.key)} className="flex w-full items-center justify-between py-3 text-left">
-                      <span className="display metal text-[clamp(1.6rem,8vw,2.4rem)]">{n.label}</span>
-                      <ArrowIcon className="shrink-0 text-ash" />
-                    </button>
+                    {n.columns.length ? (
+                      <button type="button" onClick={() => setLevel(n.key)} className="flex w-full items-center justify-between py-3 text-left">
+                        <span className="display text-[clamp(1.3rem,6.5vw,1.9rem)]">{n.label}</span>
+                        <ArrowIcon className="shrink-0 text-ash" />
+                      </button>
+                    ) : (
+                      <Link href={n.href} className="flex w-full items-center justify-between py-3">
+                        <span className="display text-[clamp(1.3rem,6.5vw,1.9rem)]">{n.label}</span>
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>
-              <ul className="mt-10 space-y-3 border-t border-white/10 pt-6 text-sm text-chrome/80">
-                <li><Link href="/wishlist" className="hover:text-white">Wishlist</Link></li>
-                <li><Link href="/bag" className="hover:text-white">Bag</Link></li>
+              <ul className="mt-10 space-y-3 border-t border-black/10 pt-6 text-sm text-chrome/80">
+                <li><Link href="/wishlist" className="hover:text-chrome">Wishlist</Link></li>
+                <li><Link href="/bag" className="hover:text-chrome">Bag</Link></li>
                 {SECONDARY.map((l) => (
-                  <li key={l.href}><Link href={l.href} className="hover:text-white">{l.label}</Link></li>
+                  <li key={l.href}><Link href={l.href} className="hover:text-chrome">{l.label}</Link></li>
                 ))}
-                <li><Link href="/about" className="hover:text-white">About FORME</Link></li>
+                <li><Link href="/about" className="hover:text-chrome">About FORME</Link></li>
               </ul>
             </div>
             {/* level 2 */}
@@ -185,7 +196,7 @@ export function Header({ mark }: { mark: ReactNode }) {
                       <ul className="mt-3 space-y-1">
                         {c.links.map((l) => (
                           <li key={l.href + l.label}>
-                            <Link href={l.href} className="block py-2 text-lg text-chrome hover:text-white">{l.label}</Link>
+                            <Link href={l.href} className="block py-2 text-lg text-chrome hover:text-chrome">{l.label}</Link>
                           </li>
                         ))}
                       </ul>
@@ -221,7 +232,7 @@ export function Header({ mark }: { mark: ReactNode }) {
               onChange={(e) => setQ(e.target.value)}
               placeholder="Hoodie, leggings, run…"
               enterKeyHint="search"
-              className="display mt-3 w-full border-b border-white/15 bg-transparent pb-3 text-2xl text-chrome placeholder:text-white/20 focus:border-white/50 focus:outline-none"
+              className="display mt-3 w-full border-b border-black/15 bg-transparent pb-3 text-2xl text-chrome placeholder:text-black/20 focus:border-black/50 focus:outline-none"
             />
           </form>
           {!q.trim() ? (
@@ -230,17 +241,17 @@ export function Header({ mark }: { mark: ReactNode }) {
               <ul className="mt-4 flex flex-wrap gap-2">
                 {popularSearches.map((s) => (
                   <li key={s}>
-                    <button type="button" onClick={() => submitSearch(s)} className="rounded-full px-4 py-2 text-sm ring-1 ring-inset ring-white/15 hover:ring-white/40">{s}</button>
+                    <button type="button" onClick={() => submitSearch(s)} className="rounded-full px-4 py-2 text-sm ring-1 ring-inset ring-black/15 hover:ring-black/40">{s}</button>
                   </li>
                 ))}
               </ul>
             </div>
           ) : (
             <div className="mt-6 overflow-y-auto pb-10" aria-live="polite">
-              <ul className="divide-y divide-white/5">
+              <ul className="divide-y divide-black/5">
                 {results.map((p) => (
                   <li key={p.slug}>
-                    <Link href={`/product/${p.slug}`} className="flex items-center gap-4 py-3 text-sm hover:text-white">
+                    <Link href={`/product/${p.slug}`} className="flex items-center gap-4 py-3 text-sm hover:text-chrome">
                       <span className="concrete relative h-16 w-14 shrink-0 overflow-hidden rounded-md">
                         <Image src={productImage(p)} alt="" fill sizes="56px" className="object-contain p-1" />
                       </span>
@@ -268,7 +279,7 @@ function MegaPanel({ section, open }: { section: NavSection; open: boolean }) {
   const promoProduct = promo ? getProduct(promo.image) : undefined;
   return (
     <div
-      className={`absolute inset-x-0 top-full border-b border-white/10 bg-ink transition-[opacity,visibility,transform] duration-300 ease-out-expo ${
+      className={`absolute inset-x-0 top-full border-b border-black/10 bg-ink transition-[opacity,visibility,transform] duration-300 ease-out-expo ${
         open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"
       }`}
     >
@@ -279,14 +290,14 @@ function MegaPanel({ section, open }: { section: NavSection; open: boolean }) {
             <ul className="mt-4 space-y-2.5">
               {c.links.map((l) => (
                 <li key={l.href + l.label}>
-                  <Link href={l.href} className="text-sm text-chrome/80 transition-colors hover:text-white">{l.label}</Link>
+                  <Link href={l.href} className="text-sm text-chrome/80 transition-colors hover:text-chrome">{l.label}</Link>
                 </li>
               ))}
             </ul>
           </div>
         ))}
         {promo && promoProduct && (
-          <Link href={promo.href} className="concrete group relative col-start-5 row-start-1 block aspect-[4/3] overflow-hidden rounded-xl">
+          <Link href={promo.href} className="concrete group relative col-start-5 row-start-1 block aspect-[4/3] overflow-hidden rounded-sm">
             <Image src={productImage(promoProduct)} alt="" fill sizes="320px" className="object-contain p-6 transition-transform duration-700 ease-out-expo group-hover:scale-105" />
             <span className="absolute bottom-4 left-5">
               <span className="block text-[0.6rem] uppercase tracking-[0.2em] text-ash">{promo.label}</span>

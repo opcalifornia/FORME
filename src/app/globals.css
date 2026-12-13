@@ -1,15 +1,24 @@
 @import "tailwindcss";
 
+/*
+ * FORME light theme (from the brand homepage design): warm off-white ground,
+ * near-black ink, stone and sand neutrals, lifestyle photography. The token NAMES
+ * are kept from the first (dark) build so every component re-themes through them:
+ *   ink = page ground · coal/concrete/slate = raised neutrals · chrome = primary ink
+ *   silver = secondary ink · ash = muted text · night = the black top bar
+ */
 @theme {
-  --color-ink: #050505;        /* page black */
-  --color-coal: #0e0e0f;       /* raised black */
-  --color-concrete: #1a1a1b;   /* charcoal concrete */
-  --color-slate: #2a2a2c;
-  --color-ash: #8a8c90;        /* muted text */
-  --color-silver: #c9ccd1;
-  --color-chrome: #eef0f3;
+  --color-ink: #f4f1ec;        /* page ground: warm off-white */
+  --color-coal: #ece8e2;       /* raised surface / image wells */
+  --color-concrete: #e6e1da;
+  --color-slate: #d5cfc7;
+  --color-ash: #6e6962;        /* muted text */
+  --color-silver: #3f3b36;     /* secondary ink */
+  --color-chrome: #1b1a18;     /* primary ink */
+  --color-night: #111110;      /* announcement bar */
+  --color-sand: #b8ab9c;       /* warm accent line */
 
-  --font-display: var(--font-syncopate), "Michroma", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-montserrat), "Helvetica Neue", ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -28,90 +37,85 @@
     overflow-x: clip;
   }
   ::selection {
-    background: var(--color-silver);
+    background: var(--color-chrome);
     color: var(--color-ink);
   }
   :focus-visible {
-    outline: 1px solid var(--color-silver);
+    outline: 1px solid var(--color-chrome);
     outline-offset: 3px;
   }
 }
 
 @layer components {
-  /* Wide geometric display type, the wordmark voice */
+  /* Wide, light, widely tracked caps: the wordmark voice */
   .display {
     font-family: var(--font-display);
-    font-weight: 700;
-    letter-spacing: 0.02em;
+    font-weight: 400;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    line-height: 0.9;
+    line-height: 1.08;
+  }
+  .display-light { font-weight: 300; letter-spacing: 0.16em; }
+  .label {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
   }
   .eyebrow {
     font-family: var(--font-display);
-    font-size: 0.625rem;
-    letter-spacing: 0.32em;
+    font-weight: 500;
+    font-size: 0.66rem;
+    letter-spacing: 0.3em;
     text-transform: uppercase;
     color: var(--color-ash);
   }
 
-  /* Brushed-metal gradient fill for big headlines */
-  .metal {
-    background-image: linear-gradient(
-      180deg,
-      #fdfdfd 0%,
-      #c7cad0 28%,
-      #6d7077 52%,
-      #b6b9bf 70%,
-      #3a3c40 100%
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  /* Softer metal for the reflective silver logo treatment */
-  .metal-soft {
-    background-image: linear-gradient(160deg, #ffffff 0%, #d4d7dc 40%, #8e9197 65%, #e6e8eb 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
+  /* Headline ink (was a brushed-metal fill in the dark theme) */
+  .metal { color: var(--color-chrome); }
+  .metal-soft { color: var(--color-chrome); }
+  /* Type set over photography */
+  .on-photo { color: #ffffff; }
+  .on-photo .eyebrow, .on-photo.eyebrow { color: rgb(255 255 255 / 0.85); }
 
+  /* Buttons: square, tracked caps, like the design's "SHOP THE COLLECTION" */
   .pill {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
-    border-radius: 9999px;
+    gap: 0.6rem;
+    border-radius: 2px;
     background: var(--color-chrome);
     color: var(--color-ink);
-    padding: 0.8rem 1.6rem;
-    font-size: 0.75rem;
+    padding: 0.85rem 1.4rem;
+    font-family: var(--font-display);
+    font-size: 0.72rem;
     font-weight: 600;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    transition: background-color 0.2s, transform 0.2s var(--ease-out-expo);
+    transition: background-color 0.2s, color 0.2s, transform 0.2s var(--ease-out-expo);
   }
-  .pill:hover { background: #ffffff; }
-  .pill:active { transform: scale(0.97); }
+  .pill:hover { background: #000; }
+  .pill:active { transform: scale(0.98); }
   .pill-ghost {
     background: transparent;
     color: var(--color-chrome);
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.25);
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.3);
   }
-  .pill-ghost:hover { background: rgb(255 255 255 / 0.06); }
+  .pill-ghost:hover { background: rgb(0 0 0 / 0.05); }
+  /* white button on photography */
+  .pill-light { background: #fff; color: var(--color-chrome); }
+  .pill-light:hover { background: var(--color-ink); }
 
-  /* Concrete texture: cheap layered gradients, no image request */
+  /* Neutral image well (product shots sit on this) */
   .concrete {
-    background:
-      radial-gradient(120% 80% at 20% 0%, rgb(255 255 255 / 0.05), transparent 60%),
-      radial-gradient(90% 70% at 100% 100%, rgb(255 255 255 / 0.03), transparent 60%),
-      linear-gradient(180deg, #161617, #0c0c0d);
+    background: linear-gradient(180deg, #efebe6, #e6e1da);
   }
 
   /* Floor reflection fade under spin viewers */
   .spin-reflection {
-    -webkit-mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.38), transparent 70%);
-    mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.38), transparent 70%);
+    -webkit-mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.12), transparent 60%);
+    mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.12), transparent 60%);
     filter: blur(1px);
   }
 }

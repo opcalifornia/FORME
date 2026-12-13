@@ -31,7 +31,7 @@ export function BagView() {
           </div>
         ) : (
           <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-            <ul className="divide-y divide-white/10 border-y border-white/10">
+            <ul className="divide-y divide-black/10 border-y border-black/10">
               {cart.lines.map((l) => {
                 const p = getProduct(l.slug);
                 if (!p) return null;
@@ -51,7 +51,7 @@ export function BagView() {
                       <div className="mt-auto flex flex-wrap items-center gap-4 pt-4">
                         <label className="flex items-center gap-2 text-xs text-ash">
                           Qty
-                          <select value={l.qty} onChange={(e) => cart.setQty(k, Number(e.target.value))} className="rounded-full bg-transparent px-3 py-1.5 text-xs text-chrome ring-1 ring-inset ring-white/15 focus:outline-none" aria-label={`Quantity of ${p.name}`}>
+                          <select value={l.qty} onChange={(e) => cart.setQty(k, Number(e.target.value))} className="rounded-full bg-transparent px-3 py-1.5 text-xs text-chrome ring-1 ring-inset ring-black/15 focus:outline-none" aria-label={`Quantity of ${p.name}`}>
                             {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
                               <option key={n} value={n} className="bg-ink">{n}</option>
                             ))}
@@ -59,7 +59,7 @@ export function BagView() {
                         </label>
                         <button
                           type="button"
-                          className="text-xs text-ash underline-offset-4 hover:text-white hover:underline"
+                          className="text-xs text-ash underline-offset-4 hover:text-chrome hover:underline"
                           onClick={() => {
                             if (!wish.has(p.slug)) wish.toggle(p.slug);
                             cart.remove(k);
@@ -67,7 +67,7 @@ export function BagView() {
                         >
                           Move to wishlist
                         </button>
-                        <button type="button" className="text-xs text-ash underline-offset-4 hover:text-white hover:underline" onClick={() => cart.remove(k)}>Remove</button>
+                        <button type="button" className="text-xs text-ash underline-offset-4 hover:text-chrome hover:underline" onClick={() => cart.remove(k)}>Remove</button>
                       </div>
                     </div>
                   </li>
@@ -84,7 +84,7 @@ export function BagView() {
                 <div className="flex justify-between"><dt className="text-ash">Subtotal</dt><dd>{formatPrice(cart.subtotal)}</dd></div>
                 <div className="flex justify-between"><dt className="text-ash">Estimated shipping</dt><dd>{shipping ? formatPrice(shipping) : "Free"}</dd></div>
                 <div className="flex justify-between"><dt className="text-ash">Estimated tax</dt><dd className="text-ash">At checkout</dd></div>
-                <div className="flex justify-between border-t border-white/10 pt-4 text-base"><dt>Total</dt><dd>{formatPrice(cart.subtotal + shipping)}</dd></div>
+                <div className="flex justify-between border-t border-black/10 pt-4 text-base"><dt>Total</dt><dd>{formatPrice(cart.subtotal + shipping)}</dd></div>
               </dl>
               {error && <p role="alert" className="mt-4 text-xs text-silver">{error}</p>}
               <button type="button" onClick={checkout} disabled={busy} className="pill mt-6 w-full py-4 disabled:opacity-60">{busy ? "Redirecting…" : "Checkout"}</button>

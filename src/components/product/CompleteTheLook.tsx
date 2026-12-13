@@ -39,7 +39,7 @@ export function CompleteTheLook({ product }: { product: Product }) {
         <p className="eyebrow">Wear it with</p>
         <h2 id="look-h" className="display metal mt-3 text-2xl sm:text-4xl">Complete the look</h2>
       </div>
-      <ul className="mt-8 divide-y divide-white/5 border-y border-white/5">
+      <ul className="mt-8 divide-y divide-black/5 border-y border-black/5">
         {items.map((p) => {
           const st = picked[p.slug];
           const set = (v: Partial<typeof st>) =>
@@ -72,7 +72,7 @@ export function CompleteTheLook({ product }: { product: Product }) {
                   onChange={(e) => set({ size: e.target.value, on: true })}
                   aria-label={`Size for ${p.name}`}
                   aria-invalid={missing}
-                  className={`h-10 rounded-full bg-transparent px-3 text-xs ring-1 ring-inset focus:outline-none ${missing ? "ring-chrome" : "ring-white/15"}`}
+                  className={`h-10 rounded-full bg-transparent px-3 text-xs ring-1 ring-inset focus:outline-none ${missing ? "ring-chrome" : "ring-black/15"}`}
                 >
                   <option value="" className="bg-ink">Size</option>
                   {p.sizes.map((s) => (

@@ -19,14 +19,14 @@ export function SizeGuide({ product, chart, onPick }: { product: Product; chart:
 
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} className="text-xs text-chrome underline underline-offset-4 hover:text-white">
+      <button type="button" onClick={() => setOpen(true)} className="text-xs text-chrome underline underline-offset-4 hover:text-chrome">
         Size guide
       </button>
       <Dialog open={open} onClose={() => setOpen(false)} label="Size guide" side="right">
         <div className="flex h-full flex-col">
-          <div className="flex h-14 shrink-0 items-center justify-between border-b border-white/10 px-5">
+          <div className="flex h-14 shrink-0 items-center justify-between border-b border-black/10 px-5">
             <h2 className="eyebrow text-chrome">Size guide</h2>
-            <button type="button" onClick={() => setOpen(false)} aria-label="Close size guide" className="grid h-10 w-10 place-items-center rounded-full hover:bg-white/5">
+            <button type="button" onClick={() => setOpen(false)} aria-label="Close size guide" className="grid h-10 w-10 place-items-center rounded-full hover:bg-black/5">
               <CloseIcon />
             </button>
           </div>
@@ -34,7 +34,7 @@ export function SizeGuide({ product, chart, onPick }: { product: Product; chart:
           <div className="flex-1 space-y-10 overflow-y-auto p-5">
             <div className="flex items-center justify-between">
               <p className="text-sm text-chrome">{chart.title}</p>
-              <div role="group" aria-label="Units" className="flex rounded-full p-0.5 ring-1 ring-inset ring-white/15">
+              <div role="group" aria-label="Units" className="flex rounded-full p-0.5 ring-1 ring-inset ring-black/15">
                 {(["in", "cm"] as const).map((u) => (
                   <button
                     key={u}
@@ -55,7 +55,7 @@ export function SizeGuide({ product, chart, onPick }: { product: Product; chart:
             </div>
 
             {/* Find my size */}
-            <section aria-labelledby={`${id}-find`} className="rounded-xl bg-white/[0.03] p-5 ring-1 ring-inset ring-white/10">
+            <section aria-labelledby={`${id}-find`} className="rounded-sm bg-black/[0.03] p-5 ring-1 ring-inset ring-black/10">
               <h3 id={`${id}-find`} className="eyebrow text-chrome">Find my size</h3>
               <label className="mt-4 block text-xs text-ash" htmlFor={`${id}-m`}>
                 Your {chart.key.toLowerCase()} ({unit})
@@ -66,7 +66,7 @@ export function SizeGuide({ product, chart, onPick }: { product: Product; chart:
                 value={value}
                 onChange={(e) => setValue(e.target.value.replace(/[^\d.]/g, ""))}
                 placeholder={unit === "in" ? "e.g. 39" : "e.g. 99"}
-                className="mt-2 w-full rounded-lg bg-white/[0.04] px-4 py-3 text-sm ring-1 ring-inset ring-white/10 focus:outline-none focus:ring-white/40"
+                className="mt-2 w-full rounded-lg bg-black/[0.04] px-4 py-3 text-sm ring-1 ring-inset ring-black/10 focus:outline-none focus:ring-black/40"
               />
               <fieldset className="mt-4">
                 <legend className="text-xs text-ash">How do you like it to fit?</legend>
@@ -74,7 +74,7 @@ export function SizeGuide({ product, chart, onPick }: { product: Product; chart:
                   {(["snug", "true", "relaxed"] as const).map((f) => (
                     <label key={f} className="cursor-pointer">
                       <input type="radio" name={`${id}-pref`} className="peer sr-only" checked={pref === f} onChange={() => setPref(f)} />
-                      <span className="grid h-10 place-items-center rounded-full text-xs capitalize ring-1 ring-inset ring-white/15 peer-checked:bg-chrome peer-checked:text-ink peer-focus-visible:outline peer-focus-visible:outline-1 peer-focus-visible:outline-silver">
+                      <span className="grid h-10 place-items-center rounded-full text-xs capitalize ring-1 ring-inset ring-black/15 peer-checked:bg-chrome peer-checked:text-ink peer-focus-visible:outline peer-focus-visible:outline-1 peer-focus-visible:outline-silver">
                         {f === "true" ? "True to size" : f}
                       </span>
                     </label>
@@ -114,9 +114,9 @@ export function SizeGuide({ product, chart, onPick }: { product: Product; chart:
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5">
+              <tbody className="divide-y divide-black/5">
                 {chart.rows.map((r) => (
-                  <tr key={r.size} className={rec?.size === r.size ? "text-white" : "text-chrome/80"}>
+                  <tr key={r.size} className={rec?.size === r.size ? "text-chrome" : "text-chrome/80"}>
                     <th scope="row" className="py-3 font-medium">{r.size}</th>
                     {r.ranges.map((rg, i) => (
                       <td key={i} className="py-3 tabular-nums">{fmt(rg)}</td>

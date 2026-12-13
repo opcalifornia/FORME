@@ -15,9 +15,9 @@ export function CartDrawer() {
   return (
     <Dialog open={cart.open} onClose={close} label="Shopping bag" side="right">
       <div className="flex h-full flex-col">
-        <div className="flex h-14 items-center justify-between border-b border-white/10 px-5">
+        <div className="flex h-14 items-center justify-between border-b border-black/10 px-5">
           <h2 className="eyebrow text-chrome">Bag ({cart.count})</h2>
-          <button type="button" onClick={close} aria-label="Close bag" className="grid h-10 w-10 place-items-center rounded-full hover:bg-white/5">
+          <button type="button" onClick={close} aria-label="Close bag" className="grid h-10 w-10 place-items-center rounded-full hover:bg-black/5">
             <CloseIcon />
           </button>
         </div>
@@ -30,7 +30,7 @@ export function CartDrawer() {
         ) : (
           <>
             <ShippingProgress subtotal={cart.subtotal} />
-            <ul className="flex-1 divide-y divide-white/5 overflow-y-auto px-5">
+            <ul className="flex-1 divide-y divide-black/5 overflow-y-auto px-5">
               {cart.lines.map((l) => {
                 const p = getProduct(l.slug);
                 if (!p) return null;
@@ -48,12 +48,12 @@ export function CartDrawer() {
                       </div>
                       <p className="mt-1 text-xs text-ash">{l.color} · {l.size}</p>
                       <div className="mt-auto flex items-center justify-between">
-                        <div className="flex items-center rounded-full border border-white/15" role="group" aria-label={`Quantity of ${p.name}`}>
+                        <div className="flex items-center rounded-full border border-black/15" role="group" aria-label={`Quantity of ${p.name}`}>
                           <button type="button" className="h-8 w-8" aria-label="Decrease quantity" onClick={() => cart.setQty(k, l.qty - 1)}>−</button>
                           <span className="w-6 text-center text-xs" aria-live="polite">{l.qty}</span>
                           <button type="button" className="h-8 w-8" aria-label="Increase quantity" onClick={() => cart.setQty(k, l.qty + 1)}>+</button>
                         </div>
-                        <button type="button" className="text-xs text-ash underline-offset-4 hover:text-white hover:underline" onClick={() => cart.remove(k)}>
+                        <button type="button" className="text-xs text-ash underline-offset-4 hover:text-chrome hover:underline" onClick={() => cart.remove(k)}>
                           Remove
                         </button>
                       </div>
@@ -62,7 +62,7 @@ export function CartDrawer() {
                 );
               })}
             </ul>
-            <div className="border-t border-white/10 p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+            <div className="border-t border-black/10 p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
               <div className="flex justify-between text-sm">
                 <span className="text-ash">Subtotal</span>
                 <span>{formatPrice(cart.subtotal)}</span>
@@ -85,7 +85,7 @@ export function ShippingProgress({ subtotal }: { subtotal: number }) {
   const left = FREE_SHIPPING_THRESHOLD - subtotal;
   const pct = Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100);
   return (
-    <div className="border-b border-white/10 px-5 py-4">
+    <div className="border-b border-black/10 px-5 py-4">
       <p className="text-xs text-chrome" aria-live="polite">
         {left > 0 ? (
           <>You&rsquo;re <strong className="font-semibold">{formatPrice(left)}</strong> away from free shipping</>
@@ -93,7 +93,7 @@ export function ShippingProgress({ subtotal }: { subtotal: number }) {
           "You’ve unlocked free shipping"
         )}
       </p>
-      <div className="mt-2.5 h-[3px] overflow-hidden rounded-full bg-white/10" role="progressbar" aria-label="Progress to free shipping" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(pct)}>
+      <div className="mt-2.5 h-[3px] overflow-hidden rounded-full bg-black/10" role="progressbar" aria-label="Progress to free shipping" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(pct)}>
         <div className="h-full rounded-full bg-gradient-to-r from-ash via-silver to-chrome transition-[width] duration-700 ease-out-expo" style={{ width: `${pct}%` }} />
       </div>
     </div>

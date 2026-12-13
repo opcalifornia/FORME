@@ -3,7 +3,7 @@
   python3 scripts/build-demo.py
 
 demo/template.html is the single-page demo; this inlines the catalog and copies the
-product images + the jacket spin frames next to it, ready to publish as an artifact.
+product images, lifestyle photos and the jacket spin frames next to it, ready to publish as an artifact.
 """
 import json, os, shutil
 
@@ -19,6 +19,7 @@ for p in ps:
     for c in p["colors"]:
         for v in ("front", "back"):
             shutil.copy(os.path.join(ROOT, "public", "products", p["slug"], f"{c['slug']}-{v}.webp"), os.path.join(OUT, "img", p["slug"]))
+shutil.copytree(os.path.join(ROOT, "public", "images", "lifestyle"), os.path.join(OUT, "life"))
 os.makedirs(os.path.join(OUT, "spin"))
 for i in range(1, 49):
     shutil.copy(os.path.join(ROOT, "public", "spins", "zip-hoodie-jacket", f"{i:03d}.webp"), os.path.join(OUT, "spin"))

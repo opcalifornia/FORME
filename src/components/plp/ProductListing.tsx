@@ -68,7 +68,7 @@ export function ProductListing({
             {crumbs.map((c, i) => (
               <li key={c.label} className="flex gap-1.5">
                 {i > 0 && <span aria-hidden>/</span>}
-                {c.href ? <Link href={c.href} className="hover:text-white">{c.label}</Link> : <span aria-current="page" className="text-chrome/80">{c.label}</span>}
+                {c.href ? <Link href={c.href} className="hover:text-chrome">{c.label}</Link> : <span aria-current="page" className="text-chrome/80">{c.label}</span>}
               </li>
             ))}
           </ol>
@@ -87,7 +87,7 @@ export function ProductListing({
                 href={q.href}
                 aria-current={q.active ? "page" : undefined}
                 className={`block whitespace-nowrap rounded-full px-4 py-2 text-xs uppercase tracking-[0.14em] transition-colors ${
-                  q.active ? "bg-chrome text-ink" : "text-chrome/70 ring-1 ring-inset ring-white/15 hover:text-white"
+                  q.active ? "bg-chrome text-ink" : "text-chrome/70 ring-1 ring-inset ring-black/15 hover:text-chrome"
                 }`}
               >
                 {q.label}
@@ -98,8 +98,8 @@ export function ProductListing({
       )}
 
       {/* Toolbar: sticky under the header */}
-      <div className="sticky top-14 z-20 -mx-4 mt-6 flex items-center justify-between gap-3 border-b border-white/5 bg-ink/85 px-4 py-3 backdrop-blur-md sm:-mx-6 sm:px-6 lg:-mx-10 lg:px-10">
-        <button type="button" onClick={() => setSidebar((s) => !s)} className="hidden text-xs uppercase tracking-[0.16em] text-chrome/80 hover:text-white lg:block" aria-expanded={sidebar} aria-controls="plp-filters">
+      <div className="sticky top-14 z-20 -mx-4 mt-6 flex items-center justify-between gap-3 border-b border-black/5 bg-ink/85 px-4 py-3 backdrop-blur-md sm:-mx-6 sm:px-6 lg:-mx-10 lg:px-10">
+        <button type="button" onClick={() => setSidebar((s) => !s)} className="hidden text-xs uppercase tracking-[0.16em] text-chrome/80 hover:text-chrome lg:block" aria-expanded={sidebar} aria-controls="plp-filters">
           {sidebar ? "Hide filters" : "Show filters"}
         </button>
         <button type="button" onClick={() => setDrawer(true)} className="pill pill-ghost px-4 py-2.5 lg:hidden">
@@ -107,7 +107,7 @@ export function ProductListing({
         </button>
         <label className="hidden items-center gap-3 text-xs uppercase tracking-[0.16em] text-ash lg:flex">
           Sort by
-          <select value={sort} onChange={(e) => setSort(e.target.value as SortKey)} className="rounded-full bg-transparent px-3 py-2 text-xs normal-case tracking-normal text-chrome ring-1 ring-inset ring-white/15 focus:outline-none">
+          <select value={sort} onChange={(e) => setSort(e.target.value as SortKey)} className="rounded-full bg-transparent px-3 py-2 text-xs normal-case tracking-normal text-chrome ring-1 ring-inset ring-black/15 focus:outline-none">
             {(Object.keys(sorts) as SortKey[]).map((k) => (
               <option key={k} value={k} className="bg-ink">{sorts[k].label}</option>
             ))}
@@ -120,13 +120,13 @@ export function ProductListing({
         <ul className="mt-4 flex flex-wrap items-center gap-2" aria-label="Applied filters">
           {chips.map((c) => (
             <li key={c.k + c.v}>
-              <button type="button" onClick={() => toggle(c.k, c.v)} className="flex items-center gap-1.5 rounded-full bg-white/[0.06] py-1.5 pl-3 pr-2 text-xs text-chrome hover:bg-white/10" aria-label={`Remove filter ${c.label}`}>
+              <button type="button" onClick={() => toggle(c.k, c.v)} className="flex items-center gap-1.5 rounded-full bg-black/[0.06] py-1.5 pl-3 pr-2 text-xs text-chrome hover:bg-black/10" aria-label={`Remove filter ${c.label}`}>
                 {c.label} <CloseIcon width={12} height={12} />
               </button>
             </li>
           ))}
           <li>
-            <button type="button" onClick={clear} className="px-2 text-xs text-ash underline underline-offset-4 hover:text-white">Clear all</button>
+            <button type="button" onClick={clear} className="px-2 text-xs text-ash underline underline-offset-4 hover:text-chrome">Clear all</button>
           </li>
         </ul>
       )}
@@ -159,14 +159,14 @@ export function ProductListing({
       {/* Mobile filter & sort drawer */}
       <Dialog open={drawer} onClose={() => setDrawer(false)} label="Filter and sort" side="right">
         <div className="flex h-full flex-col">
-          <div className="flex h-14 shrink-0 items-center justify-between border-b border-white/10 px-5">
+          <div className="flex h-14 shrink-0 items-center justify-between border-b border-black/10 px-5">
             <h2 className="eyebrow text-chrome">Filter &amp; Sort</h2>
-            <button type="button" onClick={() => setDrawer(false)} aria-label="Close filters" className="grid h-10 w-10 place-items-center rounded-full hover:bg-white/5">
+            <button type="button" onClick={() => setDrawer(false)} aria-label="Close filters" className="grid h-10 w-10 place-items-center rounded-full hover:bg-black/5">
               <CloseIcon />
             </button>
           </div>
           <div className="flex-1 overflow-y-auto px-5 py-4">
-            <fieldset className="border-b border-white/10 pb-5">
+            <fieldset className="border-b border-black/10 pb-5">
               <legend className="eyebrow mb-3 text-chrome">Sort by</legend>
               <div className="space-y-1">
                 {(Object.keys(sorts) as SortKey[]).map((k) => (
@@ -179,7 +179,7 @@ export function ProductListing({
             </fieldset>
             <FacetGroups facets={facets} products={products} filters={filters} toggle={toggle} />
           </div>
-          <div className="flex gap-3 border-t border-white/10 p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+          <div className="flex gap-3 border-t border-black/10 p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
             <button type="button" onClick={clear} className="pill pill-ghost flex-1">Clear</button>
             <button type="button" onClick={() => setDrawer(false)} className="pill flex-[2]">Show {list.length} results</button>
           </div>
@@ -191,7 +191,7 @@ export function ProductListing({
 
 function FacetGroups({ facets, products, filters, toggle }: { facets: Facet[]; products: Product[]; filters: Filters; toggle: (k: FacetKey, v: string) => void }) {
   return (
-    <div className="divide-y divide-white/10">
+    <div className="divide-y divide-black/10">
       {facets.map((fc) => {
         // counts reflect every OTHER active filter, so shoppers see what each choice would give
         const pool = applyFilters(products, facets, filters, fc.key);
@@ -211,15 +211,15 @@ function FacetGroups({ facets, products, filters, toggle }: { facets: Facet[]; p
                   return (
                     <label key={o.value} className={`cursor-pointer ${n === 0 && !on ? "opacity-35" : ""}`}>
                       <input type="checkbox" className="peer sr-only" checked={on} onChange={() => toggle(fc.key, o.value)} disabled={n === 0 && !on} />
-                      <span className="grid h-9 place-items-center rounded-md text-xs ring-1 ring-inset ring-white/15 peer-checked:bg-chrome peer-checked:text-ink peer-focus-visible:outline peer-focus-visible:outline-1 peer-focus-visible:outline-silver">
+                      <span className="grid h-9 place-items-center rounded-md text-xs ring-1 ring-inset ring-black/15 peer-checked:bg-chrome peer-checked:text-ink peer-focus-visible:outline peer-focus-visible:outline-1 peer-focus-visible:outline-silver">
                         {o.label}
                       </span>
                     </label>
                   );
                 return (
-                  <label key={o.value} className={`flex cursor-pointer items-center gap-3 py-1.5 text-sm ${n === 0 && !on ? "opacity-35" : "text-chrome/85 hover:text-white"}`}>
+                  <label key={o.value} className={`flex cursor-pointer items-center gap-3 py-1.5 text-sm ${n === 0 && !on ? "opacity-35" : "text-chrome/85 hover:text-chrome"}`}>
                     <input type="checkbox" checked={on} onChange={() => toggle(fc.key, o.value)} disabled={n === 0 && !on} className="h-4 w-4 shrink-0 accent-[#eef0f3]" />
-                    {o.swatch && <span aria-hidden className="h-4 w-4 shrink-0 rounded-full ring-1 ring-white/25" style={{ background: o.swatch }} />}
+                    {o.swatch && <span aria-hidden className="h-4 w-4 shrink-0 rounded-full ring-1 ring-black/25" style={{ background: o.swatch }} />}
                     <span className="flex-1">{o.label}</span>
                     <span className="text-xs text-ash">{n}</span>
                   </label>

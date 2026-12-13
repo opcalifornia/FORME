@@ -22,7 +22,7 @@ export default function ContactPage() {
         <ContactForm to={process.env.NEXT_PUBLIC_CONTACT_EMAIL} />
         <section id="help" aria-labelledby="help-h" className="scroll-mt-24">
           <h2 id="help-h" className="eyebrow">Help</h2>
-          <dl className="mt-4 divide-y divide-white/10 border-y border-white/10">
+          <dl className="mt-4 divide-y divide-black/10 border-y border-black/10">
             {faqs.map((f) => (
               <div key={f.q} className="py-5">
                 <dt className="text-sm text-chrome">{f.q}</dt>

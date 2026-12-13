@@ -1,53 +1,55 @@
 import Link from "next/link";
 import { FOOTER } from "@/lib/nav";
-import { FREE_SHIPPING_THRESHOLD, RETURN_DAYS, formatPrice } from "@/lib/products";
+import { site } from "@/lib/site";
 import { LogoFull } from "./Logo";
 
-const promises = [
-  { t: "Free shipping", b: `On orders over ${formatPrice(FREE_SHIPPING_THRESHOLD)}` },
-  { t: "Free returns", b: `Within ${RETURN_DAYS} days, unworn with tags` },
-  { t: "Secure checkout", b: "Payments processed by Stripe" },
-  { t: "Size help", b: "Find My Size on every product" },
-];
+const SOCIAL_ICONS: Record<string, React.ReactNode> = {
+  instagram: <><rect x="4" y="4" width="16" height="16" rx="4.5" /><circle cx="12" cy="12" r="3.6" /><circle cx="16.8" cy="7.2" r="0.6" fill="currentColor" /></>,
+  tiktok: <path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5M14 4c.5 2.6 2.3 4.2 5 4.3" />,
+  youtube: <><rect x="3" y="6" width="18" height="12" rx="3.5" /><path d="m10.5 9.5 4 2.5-4 2.5v-5Z" fill="currentColor" /></>,
+  pinterest: <><circle cx="12" cy="12" r="8.5" /><path d="M11.4 8.6c2.6-.5 4.3 1 4 3.2-.3 2-1.8 3-3.2 2.6-.9-.3-1.2-1.1-1-2M12 11l-2 8" /></>,
+};
 
 export function Footer() {
+  const socials = Object.entries(site.social).filter(([, url]) => url);
   return (
-    <footer className="concrete relative overflow-hidden border-t border-white/5">
-      <ul className="mx-auto grid max-w-7xl grid-cols-2 gap-px border-b border-white/5 lg:grid-cols-4">
-        {promises.map((p) => (
-          <li key={p.t} className="px-6 py-7">
-            <p className="text-sm text-chrome">{p.t}</p>
-            <p className="mt-1 text-xs text-ash">{p.b}</p>
-          </li>
-        ))}
-      </ul>
-      <div className="mx-auto max-w-7xl px-6 pb-10 pt-20">
-        <p className="display metal text-center text-[clamp(2.4rem,11vw,9rem)] leading-[0.95]">
-          Move better.
-          <br />
-          Live more.
-        </p>
-        <div className="mt-16 flex justify-center">
+    <footer className="border-t border-black/5 bg-ink">
+      <div className="mx-auto grid max-w-[1400px] gap-10 px-6 py-14 sm:px-10 lg:grid-cols-[auto_1px_minmax(0,1fr)_1px_auto] lg:items-start lg:gap-12">
+        <div className="flex flex-col items-center lg:items-start">
           <LogoFull className="w-44" />
         </div>
-        <div className="mt-16 grid grid-cols-2 gap-10 text-sm sm:grid-cols-4">
+        <span aria-hidden className="hidden h-full bg-black/15 lg:block" />
+        <div className="grid grid-cols-3 gap-6 text-sm">
           {FOOTER.map((c) => (
             <nav key={c.title} aria-label={c.title}>
-              <h2 className="eyebrow">{c.title}</h2>
-              <ul className="mt-4 space-y-3 text-chrome/80">
+              <h2 className="font-[family-name:var(--font-display)] text-sm font-semibold text-chrome">{c.title}</h2>
+              <ul className="mt-4 space-y-2.5 text-[0.82rem] text-silver">
                 {c.links.map((l) => (
                   <li key={l.href + l.label}>
-                    <Link href={l.href} className="hover:text-white">{l.label}</Link>
+                    <Link href={l.href} className="hover:text-black hover:underline underline-offset-4">{l.label}</Link>
                   </li>
                 ))}
               </ul>
             </nav>
           ))}
         </div>
-        <div className="mt-16 flex flex-col gap-3 border-t border-white/5 pt-6 text-xs text-ash sm:flex-row sm:justify-between">
-          <p>© {new Date().getFullYear()} FORME Athletic Apparel. All rights reserved.</p>
-          <p>United States · USD</p>
-        </div>
+        <span aria-hidden className="hidden h-full bg-black/15 lg:block" />
+        {socials.length > 0 ? (
+          <ul className="flex justify-center gap-5 lg:justify-start" aria-label="FORME on social media">
+            {socials.map(([k, url]) => (
+              <li key={k}>
+                <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`FORME on ${k[0].toUpperCase() + k.slice(1)}`} className="grid h-10 w-10 place-items-center text-chrome hover:text-black">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>{SOCIAL_ICONS[k]}</svg>
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <span />
+        )}
+      </div>
+      <div className="border-t border-black/5">
+        <p className="mx-auto max-w-[1400px] px-6 py-5 text-center text-xs text-ash sm:px-10 lg:text-left">© {new Date().getFullYear()} FORME Athletic Apparel. All rights reserved.</p>
       </div>
     </footer>
   );

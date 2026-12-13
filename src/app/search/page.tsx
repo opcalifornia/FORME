@@ -18,7 +18,7 @@ export default async function SearchPage({ searchParams }: { searchParams: SP })
         <p className="mt-6 text-sm text-ash">Try a different word, or one of these:</p>
         <ul className="mt-4 flex flex-wrap gap-2">
           {popularSearches.map((s) => (
-            <li key={s}><Link href={`/search?q=${encodeURIComponent(s)}`} className="block rounded-full px-4 py-2 text-sm ring-1 ring-inset ring-white/15 hover:ring-white/40">{s}</Link></li>
+            <li key={s}><Link href={`/search?q=${encodeURIComponent(s)}`} className="block rounded-full px-4 py-2 text-sm ring-1 ring-inset ring-black/15 hover:ring-black/40">{s}</Link></li>
           ))}
         </ul>
       </div>

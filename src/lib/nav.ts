@@ -41,25 +41,30 @@ const genderSection = (g: "men" | "women", label: string, promo: NavSection["pro
 
 export const NAV: NavSection[] = [
   {
-    key: "new",
-    label: "New & Featured",
-    href: "/new",
+    key: "shop",
+    label: "Shop",
+    href: "/shop",
     columns: [
       {
-        title: "New & Featured",
+        title: "Featured",
         links: [
           { label: "New Arrivals", href: "/new-arrivals" },
           { label: "Best Sellers", href: "/bestsellers" },
+          { label: "New & Featured", href: "/new" },
           { label: "Shop All", href: "/shop" },
         ],
       },
-      { title: "Shop New", links: [{ label: "Men’s New", href: "/men/all?sort=newest" }, { label: "Women’s New", href: "/women/all?sort=newest" }, { label: "New Accessories", href: "/accessories?sort=newest" }] },
-      { title: "Collections", links: collectionLinks },
+      { title: "Collections", links: [...collectionLinks, { label: "All Collections", href: "/collections" }] },
+      {
+        title: "Shop by Activity",
+        links: ["train", "run", "yoga", "everyday"].map((a) => ({ label: a[0].toUpperCase() + a.slice(1), href: `/shop?activity=${a}` })),
+      },
+      { title: "Shop by Gender", links: [{ label: "Women", href: "/women" }, { label: "Men", href: "/men" }, { label: "Accessories", href: "/accessories" }] },
     ],
     promo: { label: "Just In", title: "Aero Run", href: "/collections/aero", image: "aero-run-jacket" },
   },
-  genderSection("men", "Men", { label: "Bestseller", title: "Zip Hoodie Jacket", href: "/product/zip-hoodie-jacket", image: "zip-hoodie-jacket" }),
   genderSection("women", "Women", { label: "Bestseller", title: "High-Rise Leggings", href: "/product/high-rise-leggings", image: "high-rise-leggings" }),
+  genderSection("men", "Men", { label: "Bestseller", title: "Zip Hoodie Jacket", href: "/product/zip-hoodie-jacket", image: "zip-hoodie-jacket" }),
   {
     key: "accessories",
     label: "Accessories",
@@ -70,13 +75,7 @@ export const NAV: NavSection[] = [
     ],
     promo: { label: "Just In", title: "Training Backpack", href: "/product/training-backpack", image: "training-backpack" },
   },
-  {
-    key: "collections",
-    label: "Collections",
-    href: "/collections",
-    columns: [{ title: "Collections", links: [...collectionLinks, { label: "All Collections", href: "/collections" }] }],
-    promo: { label: "Collection", title: "Sculpt", href: "/collections/sculpt", image: "sculpt-flare-leggings" },
-  },
+  { key: "story", label: "Our Story", href: "/about", columns: [] },
 ];
 
 export const SECONDARY: NavLink[] = [
@@ -89,8 +88,7 @@ export const SECONDARY: NavLink[] = [
 ];
 
 export const FOOTER: NavColumn[] = [
-  { title: "Shop", links: [{ label: "New Arrivals", href: "/new-arrivals" }, { label: "Best Sellers", href: "/bestsellers" }, { label: "Men", href: "/men" }, { label: "Women", href: "/women" }, { label: "Accessories", href: "/accessories" }] },
-  { title: "Collections", links: collectionLinks },
-  { title: "Help", links: SECONDARY },
-  { title: "FORME", links: [{ label: "About", href: "/about" }, { label: "Wishlist", href: "/wishlist" }, { label: "Bag", href: "/bag" }] },
+  { title: "Shop", links: [{ label: "Women", href: "/women" }, { label: "Men", href: "/men" }, { label: "Accessories", href: "/accessories" }, { label: "New Arrivals", href: "/new-arrivals" }, { label: "Best Sellers", href: "/bestsellers" }] },
+  { title: "Support", links: [{ label: "FAQ", href: "/help/faq" }, { label: "Shipping", href: "/help/shipping" }, { label: "Returns", href: "/help/returns" }, { label: "Size Guide", href: "/help/size-guide" }, { label: "Contact", href: "/contact" }] },
+  { title: "About", links: [{ label: "Our Story", href: "/about" }, { label: "Collections", href: "/collections" }, { label: "Order Status", href: "/help/order-status" }] },
 ];

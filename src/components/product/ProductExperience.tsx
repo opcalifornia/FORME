@@ -52,7 +52,7 @@ export function ProductExperience({ product, header, details }: { product: Produ
                 <p className="eyebrow -mt-6 text-center text-[0.55rem]" aria-hidden>Drag to rotate</p>
               </>
             ) : (
-              <div className="concrete relative aspect-square overflow-hidden rounded-2xl">
+              <div className="concrete relative aspect-square overflow-hidden rounded-sm">
                 <Image
                   key={color + view}
                   src={productImage(product, color, view === "back" ? "back" : "front")}
@@ -73,7 +73,7 @@ export function ProductExperience({ product, header, details }: { product: Produ
               type="button"
               onClick={() => setView(v)}
               aria-pressed={view === v}
-              className={`concrete relative h-16 w-16 overflow-hidden rounded-lg text-[0.6rem] uppercase tracking-[0.14em] ring-1 transition ${view === v ? "ring-chrome" : "ring-white/15 hover:ring-white/40"}`}
+              className={`concrete relative h-16 w-16 overflow-hidden rounded-lg text-[0.6rem] uppercase tracking-[0.14em] ring-1 transition ${view === v ? "ring-chrome" : "ring-black/15 hover:ring-black/40"}`}
             >
               {v === "spin" ? (
                 <span className="grid h-full place-items-center text-chrome">360°</span>

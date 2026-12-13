@@ -19,7 +19,7 @@ export default function SizeGuidePage() {
                   {c.columns.map((col) => <th key={col} scope="col" className="pb-3 font-normal">{col}</th>)}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/10">
+              <tbody className="divide-y divide-black/10">
                 {c.rows.map((r) => (
                   <tr key={r.size} className="text-chrome/90">
                     <th scope="row" className="py-3 font-medium">{r.size}</th>

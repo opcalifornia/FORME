@@ -1,20 +1,20 @@
-import { BreathableIcon, FeatherIcon, FlexIcon, ShieldIcon } from "@/components/Icons";
+import { BreathableIcon, CycleIcon, DiamondIcon, FeatherIcon } from "@/components/Icons";
 
 const features = [
-  { Icon: FeatherIcon, label: "Lightweight" },
-  { Icon: BreathableIcon, label: "Breathable" },
-  { Icon: FlexIcon, label: "Flexible" },
-  { Icon: ShieldIcon, label: "Durable" },
+  { Icon: FeatherIcon, label: "Ultra soft fabrics" },
+  { Icon: BreathableIcon, label: "Breathable performance" },
+  { Icon: DiamondIcon, label: "Premium quality" },
+  { Icon: CycleIcon, label: "All-day comfort" },
 ];
 
 export function FeatureStrip() {
   return (
-    <section aria-label="Fabric benefits" className="border-y border-white/5 bg-ink">
-      <ul className="mx-auto grid max-w-4xl grid-cols-4 divide-x divide-white/10 py-10 sm:py-14">
+    <section aria-label="Why FORME" className="mx-auto max-w-[1400px] px-4">
+      <ul className="grid grid-cols-2 gap-y-6 py-8 sm:py-10 lg:grid-cols-4 lg:divide-x lg:divide-black/15">
         {features.map(({ Icon, label }) => (
-          <li key={label} className="flex flex-col items-center gap-3 px-2 text-silver">
-            <Icon width={26} height={26} strokeWidth={1.1} />
-            <span className="eyebrow text-[0.5rem] sm:text-[0.6rem]">{label}</span>
+          <li key={label} className="flex items-center justify-center gap-3 px-3 text-chrome sm:gap-4">
+            <Icon width={30} height={30} strokeWidth={1.1} className="shrink-0" />
+            <span className="max-w-[9rem] font-[family-name:var(--font-display)] text-[0.7rem] font-medium uppercase leading-snug tracking-[0.06em] sm:text-xs">{label}</span>
           </li>
         ))}
       </ul>

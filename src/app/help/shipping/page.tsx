@@ -11,7 +11,7 @@ export default function Shipping() {
       <div className="overflow-x-auto">
         <table className="w-full min-w-[420px] text-left">
           <thead className="eyebrow"><tr><th className="pb-3 font-normal">Method</th><th className="pb-3 font-normal">Delivery</th><th className="pb-3 font-normal">Cost</th></tr></thead>
-          <tbody className="divide-y divide-white/10 text-chrome/90">
+          <tbody className="divide-y divide-black/10 text-chrome/90">
             <tr><td className="py-3">Standard</td><td className="py-3">3–5 business days</td><td className="py-3">{formatPrice(SHIPPING.standard)} · Free over {formatPrice(FREE_SHIPPING_THRESHOLD)}</td></tr>
             <tr><td className="py-3">Express</td><td className="py-3">1–2 business days</td><td className="py-3">{formatPrice(SHIPPING.express)}</td></tr>
           </tbody>

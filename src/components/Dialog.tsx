@@ -70,7 +70,7 @@ export function Dialog({
   return (
     <div
       // visible at once on open (hidden elements can't take focus); stay visible through the exit animation
-      className={`fixed inset-0 z-50 transition-[visibility] ${open ? "visible duration-0" : "invisible duration-500"}`}
+      className={`fixed inset-0 z-50 overflow-hidden transition-[visibility] ${open ? "visible duration-0" : "invisible duration-500"}`}
       aria-hidden={!open}
     >
       <div
@@ -85,7 +85,7 @@ export function Dialog({
         tabIndex={-1}
         className={`absolute bg-ink outline-none transition-transform duration-500 ease-out-expo ${
           side === "right"
-            ? `inset-y-0 right-0 w-full max-w-md border-l border-white/10 ${open ? "translate-x-0" : "translate-x-full"}`
+            ? `inset-y-0 right-0 w-full max-w-md border-l border-black/10 ${open ? "translate-x-0" : "translate-x-full"}`
             : `inset-0 ${open ? "translate-y-0" : "-translate-y-full"}`
         } ${className}`}
       >

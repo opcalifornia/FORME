@@ -76,3 +76,16 @@ export const RulerIcon = (p: SVGProps<SVGSVGElement>) => (
     <path d="M7 8v3M11 8v4M15 8v3M19 8v4" />
   </svg>
 );
+export const DiamondIcon = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base} {...p}>
+    <path d="M6 4h12l3 5-9 11L3 9l3-5Z" />
+    <path d="M3 9h18M9 4 7.5 9 12 20 16.5 9 15 4" />
+  </svg>
+);
+export const CycleIcon = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base} {...p}>
+    <path d="M20 12a8 8 0 0 1-14.2 5" />
+    <path d="M4 12A8 8 0 0 1 18.2 7" />
+    <path d="M18.5 3v4.2h-4.2M5.5 21v-4.2h4.2" />
+  </svg>
+);

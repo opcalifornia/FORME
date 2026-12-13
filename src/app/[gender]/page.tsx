@@ -89,9 +89,9 @@ export default async function GenderLanding({ params }: { params: Params }) {
             if (!rep) return null;
             return (
               <li key={cat}>
-                <Link href={`/${g}/${cat}`} className="concrete group relative block aspect-[4/5] overflow-hidden rounded-xl ring-1 ring-inset ring-white/5 transition hover:ring-white/20">
+                <Link href={`/${g}/${cat}`} className="concrete group relative block aspect-[4/5] overflow-hidden rounded-sm ring-1 ring-inset ring-black/5 transition hover:ring-black/20">
                   <Image src={productImage(rep)} alt="" fill sizes="(min-width:1024px) 25vw, 50vw" className="object-contain p-[16%] transition-transform duration-700 ease-out-expo group-hover:scale-105" />
-                  <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/70 to-transparent" />
+                  <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink/95 to-transparent" />
                   <span className="absolute bottom-4 left-4 right-4">
                     <span className="block text-sm text-chrome sm:text-base">{categoryLabel[cat]}</span>
                     <span className="text-xs text-ash">{list.length} {list.length === 1 ? "style" : "styles"}</span>
@@ -115,7 +115,7 @@ export default async function GenderLanding({ params }: { params: Params }) {
             .filter((a) => mine.some((p) => p.activities.includes(a)))
             .map((a) => (
               <li key={a}>
-                <Link href={`/${g}/all?activity=${a}`} className="concrete flex aspect-[16/10] flex-col justify-end rounded-xl p-5 ring-1 ring-inset ring-white/5 transition hover:ring-white/20">
+                <Link href={`/${g}/all?activity=${a}`} className="concrete flex aspect-[16/10] flex-col justify-end rounded-sm p-5 ring-1 ring-inset ring-black/5 transition hover:ring-black/20">
                   <span className="display metal text-[clamp(1rem,4.6vw,2.2rem)]">{activityLabel[a]}</span>
                   <span className="mt-1 text-xs text-ash">{mine.filter((p) => p.activities.includes(a)).length} pieces</span>
                 </Link>
